@@ -192,3 +192,7 @@ contrat N0 partagé MEMPHIS (utile à 20+ gardes D5 cross-borough).
   (couverture reprise par le N0 `catalog-contracts`, 9 UT) ; garde publication
   alignée sur le pin JitPack.
 - Aucun test de production modifié.
+
+== Session 037 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
