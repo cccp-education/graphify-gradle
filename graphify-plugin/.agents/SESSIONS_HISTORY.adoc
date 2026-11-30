@@ -76,3 +76,5 @@ Run `43501398358` **VERT** (commit `b2e8548`). Rapport
 Alignement EAGER : JitPack canal unique ; Maven Central/Sonatype et
 Gradle Plugin Portal **retirés**. Aucun code, aucun test, aucune
 publication. Rapport `.agents/sessions/035-eager-publication-jitpack-only.adoc`.
+
+[2026-11-30] Session 037 — canal dual + graphify 0.0.5. Migration central (catalogue ws central, ws.catalog.contracts) ; publication graphify-plugin 0.0.5 (Central + Portal) ; defaut central ; conventions 0.0.20.

@@ -1,0 +1,17 @@
+= Session 037 — canal dual + graphify 0.0.5
+:session: 037
+:date: 2026-11-30
+:type: publication / configuration transverse (tests = CI)
+:statut: TERMINEE
+
+== Contexte
+Session transverse « canal dual (Maven Central + Gradle Plugin Portal) » : JitPack abandonne comme cible de publication (implementation conservee mais DESACTIVEE ; defaut de resolution `central`).
+
+== Livre (ce borough)
+Migration central (catalogue ws central, ws.catalog.contracts) ; publication graphify-plugin 0.0.5 (Central + Portal) ; defaut central ; conventions 0.0.20.
+
+== Publication
+graphify-plugin 0.0.5 (Central + Portal).
+
+== CI
+Verifiee (Local = Build, Tests = CI). Decision transverse : AGENTS.adoc (2026-11-30).
