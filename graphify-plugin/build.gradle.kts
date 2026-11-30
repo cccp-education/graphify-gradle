@@ -33,7 +33,7 @@ dependencies {
     testImplementation(libs.assertj)
     // N0 contract — the section-scoped version catalog reader (MEMPHIS
     // catalog-contracts), consumed only by the publication hygiene guard.
-    testImplementation(libs.catalog.contracts)
+    testImplementation(ws.catalog.contracts)
     testImplementation(gradleTestKit())
 }
 
