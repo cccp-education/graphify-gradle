@@ -18,3 +18,7 @@
 * Local = Build, Tests = CI (aucune suite lancee en local).
 * Rapport de session : `.agents/sessions/037-canal-dual-*.adoc`.
 * Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).
+
+== Session 038 — Adoption convention (clôture)
+
+Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `graphify-gradle/graphify-plugin/.agents/sessions/038-conventions-adoption.adoc`.
