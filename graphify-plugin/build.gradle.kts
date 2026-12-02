@@ -14,13 +14,6 @@ version =
     ws.versions.graphify.plugin
         .get()
 
-repositories {
-    // CNV-16 — JitPack mirror for the public artefacts (Central suspended until
-    // 2026-12-01). Required here because the conventions plugin declares
-    // project repositories, so the settings-level repositories are ignored.
-    maven("https://jitpack.io")
-}
-
 dependencies {
     implementation(kotlin("stdlib-jdk8"))
     api(libs.bundles.jackson)
