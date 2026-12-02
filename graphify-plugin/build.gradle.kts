@@ -78,15 +78,11 @@ publishingConventions {
     // repository, never to the organization root (classified "unreachable_repo").
     website = "https://github.com/cccp-education/graphify-gradle"
     vcsUrl = "https://github.com/cccp-education/graphify-gradle.git"
+    pomName = "Graphify Gradle Plugin"
+    pomDescription = "Gradle plugin for knowledge graph extraction across a workspace."
 }
 
 publishing {
-    publications.withType<MavenPublication> {
-        pom {
-            name.set("Graphify Gradle Plugin")
-            description.set("Gradle plugin for knowledge graph extraction across a workspace.")
-        }
-    }
     repositories {
         mavenCentral()
     }
