@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 037
+:session: 38
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. OK — S-037 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
 :epic_actif: aucun (publication/maintenance)
