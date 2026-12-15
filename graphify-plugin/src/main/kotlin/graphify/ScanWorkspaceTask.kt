@@ -47,11 +47,6 @@ open class ScanWorkspaceTask : DefaultTask() {
     @get:Internal
     var cacheFile: File? = null
 
-    private val mapper: ObjectMapper =
-        ObjectMapper()
-            .setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL)
-            .registerKotlinModule()
-
     @TaskAction
     fun scan() {
         val root = rootDir.toPath()
@@ -138,7 +133,14 @@ open class ScanWorkspaceTask : DefaultTask() {
             )
 
         output.parentFile.mkdirs()
-        mapper.writerWithDefaultPrettyPrinter().writeValue(output, graph)
+        // Created inside the action: an `ObjectMapper` field would break the
+        // Configuration Cache (its `StdDateFormat` carries a non-serializable
+        // `Locale`). A local instance carries no task state.
+        ObjectMapper()
+            .setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL)
+            .registerKotlinModule()
+            .writerWithDefaultPrettyPrinter()
+            .writeValue(output, graph)
         persistCache(index, allFiles, root)
         logger.lifecycle("Graphify scan complete: ${nodes.size} nodes, ${edges.size} edges, ${communities.size} communities -> ${output.absolutePath}")
     }
