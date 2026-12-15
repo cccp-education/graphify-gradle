@@ -3,3 +3,9 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `graphify-gradle/graphify-plugin/.agents/sessions/038-conventions-adoption.adoc`.
+
+== Session 039 — 2026-12-15 — ScanWorkspaceTask compatible Configuration Cache
+
+* Le champ `private val ObjectMapper` de `ScanWorkspaceTask` cassait la Configuration Cache (`StdDateFormat`/`Locale`) ; créé dans l'action (aucun état de tâche).
+* Cause pré-existante (rouge depuis l'adoption `0.0.31`) ; CI verte `49563447393` (après rerun 429 `io.cucumber:query`).
+* Rapport `.agents/sessions/039-scanworkspace-cc-fix.adoc`.

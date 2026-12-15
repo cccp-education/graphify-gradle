@@ -196,3 +196,7 @@ contrat N0 partagé MEMPHIS (utile à 20+ gardes D5 cross-borough).
 == Session 037 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 039 — ScanWorkspaceTask compatible Configuration Cache
+
+Refactor sans test métier nouveau (le champ `ObjectMapper` est créé dans l'action). Couvert par la CI `graphify` (dogfood `collectAndVerify` sous CC) — verte `49563447393`.
