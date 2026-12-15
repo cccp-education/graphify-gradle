@@ -1,9 +1,18 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 38
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. OK — S-037 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
+:session: 39
+:date: 2026-12-15
+:etat: ✅ S-039 — `ScanWorkspaceTask` rendu compatible **Configuration Cache** (ObjectMapper créé dans l'action, plus de champ non sérialisable) ; CI verte `49563447393` ; conventions `0.0.32`.
 :epic_actif: aucun (publication/maintenance)
-:epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
+:epic_suivant: rien de bloquant.
+
+== Session 039 — ScanWorkspaceTask compatible Configuration Cache (2026-12-15)
+
+* Le champ `private val mapper: ObjectMapper` de `ScanWorkspaceTask` cassait la
+  Configuration Cache (`StdDateFormat`/`Locale`). Créé désormais dans l'action
+  (aucun état de tâche), iso-comportement.
+* Cause pré-existante (rouge depuis l'adoption conventions 0.0.31) ; CI
+  `49563447393` verte après rerun d'un 429 transitoire (`io.cucumber:query`).
+* Rapport `.agents/sessions/039-scanworkspace-cc-fix.adoc`.
 
 == Etat (S-037, 2026-11-30)
 

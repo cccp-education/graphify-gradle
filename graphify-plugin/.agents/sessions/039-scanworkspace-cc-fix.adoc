@@ -1,0 +1,33 @@
+= Session 039 — ScanWorkspaceTask compatible Configuration Cache
+:date: 2026-12-15
+:statut: ✅ TERMINÉ
+:duree: 1 session (transverse, pendant le rollout conventions 0.0.32)
+
+== Contexte
+
+La CI `graphify` était rouge de façon **pré-existante** (déjà rouge sur l'adoption
+`conventions 0.0.31`, commits `2117851`/`ec8762d`), révélée plus nettement pendant
+le rollout `0.0.32`. Cause : le dogfood `collectAndVerify` (racine, CC activé)
+échouait à stocker le Configuration Cache.
+
+== Diagnostic
+
+`ScanWorkspaceTask` portait un champ `private val mapper: ObjectMapper`. La
+Configuration Cache ne peut pas le sérialiser : `StdDateFormat` embarque un
+`java.util.Locale` non sérialisable →
+`Configuration cache state could not be cached: ... field mapper of task
+:collectFromWorkspace ... error writing value of type 'java.util.Locale'`.
+
+== Correctif
+
+Le `ObjectMapper` est créé **dans l'action de la tâche** (aucun état de tâche
+porté). Même configuration (`NON_NULL` + module Kotlin), iso-comportement sur la
+sortie `graph.json`.
+
+== Preuves
+
+* `compileKotlin` VERT.
+* CI `graphify` (commit `e1a0de2`) : le 1er run a échoué sur un **429 transitoire**
+  (`Failed to list versions for io.cucumber:query`), rerun → **vert**
+  (`49563447393`) : `build` plugin + dogfood racine `collectAndVerify` sous CC
+  passent (le champ `mapper` ne casse plus la sérialisation).
