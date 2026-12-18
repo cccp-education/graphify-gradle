@@ -15,7 +15,11 @@ version =
         .get()
 
 dependencies {
-    implementation(kotlin("stdlib-jdk8"))
+    // Issue #5 (rollout) — a Gradle plugin/library must not force a Kotlin line
+    // onto the consumer's buildscript classpath. `implementation` published
+    // `kotlin-stdlib-jdk8:2.5.0`, which collided with the Kotlin embedded in
+    // Gradle 9.9.4 (2.4.21). The stdlib is provided by the Gradle runtime.
+    compileOnly(kotlin("stdlib-jdk8"))
     api(libs.bundles.jackson)
 
     testImplementation(kotlin("test-junit5"))
