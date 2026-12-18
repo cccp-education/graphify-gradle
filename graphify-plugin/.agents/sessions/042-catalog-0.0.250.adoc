@@ -1,0 +1,13 @@
+= Session 042 — Re-pin catalogue 0.0.250
+:session: 042
+:borough: Grand Central — graphify-gradle
+:date: 2026-12-18
+
+== Mission
+Adopter le catalogue/BOM `0.0.250` (vague stdlib issue #5).
+
+== Livré
+* `settings.gradle.kts` : `workspace-catalog 0.0.249 → 0.0.250`.
+
+== Preuves
+* `compileKotlin` VERT.

@@ -1,5 +1,10 @@
 = Sessions History — Graphify Gradle
 
+== Session 042 — 2026-12-18
+
+Titre:: Re-pin catalogue 0.0.250
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+
 |===
 | # | Date | Type | Sujet | Score
 | 041 | 2026-12-18 | build/fix | **Rollout issue #5 — frontière kotlin-stdlib.** `graphify-plugin` publiait `kotlin-stdlib-jdk8:2.5.0` → un `.kts` Gradle 9.9.4/Kotlin 2.4.21 ne chargeait pas le plugin. `compileOnly` (runtime Gradle fournit le stdlib) + garde `PublishedKotlinStdBoundaryTest` ; POM/`.module` sans `kotlin-stdlib` ni `dependencyManagement` ; CI `Test` verte `50228238474` (1m46s). Développement sans publication ; release au train. | 9/10

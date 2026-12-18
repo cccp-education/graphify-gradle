@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 42
+:session: 042
 :date: 2026-12-18
 :etat: ✅ S-041 — rollout issue #5 : `kotlin-stdlib` en `compileOnly`, plus publié ; POM/`.module` propres ; CI `Test` verte `50228238474`. Développement sans publication (règle de boucle).
 :epic_actif: aucun (maintenance / rollout transverse #5)
@@ -47,3 +47,8 @@ Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante su
 == Cloture session — catalogue 0.0.249 (2026-12-18)
 * Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `439fb67`), CI verte. Surface consommateur modifiee ? oui (build pin).
 * Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
+
+== Clôture S-042 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+Rapport : `.agents/sessions/042-catalog-0.0.250.adoc`.

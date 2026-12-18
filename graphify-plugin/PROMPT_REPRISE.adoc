@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Graphify Gradle — Session 036 TERMINÉE → 037
-:session: 037
+:session: 042
 :date: 2026-11-15
 :etat: ✅ GBL-014-5 / GBL-014-4 / hygiène DRM / GBL-013-10 livrés, CI verte ; aucun EPIC ouvert.
 
@@ -57,3 +57,8 @@ catalogue JitPack.
 * Commit/push autorisés ; indexer explicitement les fichiers de sa session
   (jamais `git add -A` en cas de session parallèle).
 * Ne pas lire les fichiers gitignorés.
+
+== Clôture S-042 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+Rapport : `.agents/sessions/042-catalog-0.0.250.adoc`.
