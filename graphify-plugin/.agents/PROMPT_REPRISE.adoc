@@ -1,9 +1,16 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 39
-:date: 2026-12-15
-:etat: ✅ S-039 — `ScanWorkspaceTask` rendu compatible **Configuration Cache** (ObjectMapper créé dans l'action, plus de champ non sérialisable) ; CI verte `49563447393` ; conventions `0.0.32`.
-:epic_actif: aucun (publication/maintenance)
-:epic_suivant: rien de bloquant.
+:session: 42
+:date: 2026-12-18
+:etat: ✅ S-041 — rollout issue #5 : `kotlin-stdlib` en `compileOnly`, plus publié ; POM/`.module` propres ; CI `Test` verte `50228238474`. Développement sans publication (règle de boucle).
+:epic_actif: aucun (maintenance / rollout transverse #5)
+:epic_suivant: rien de bloquant ; release au train seulement.
+
+== Session 041 — Rollout #5 : frontière kotlin-stdlib (2026-12-18)
+
+* `implementation(kotlin("stdlib-jdk8"))` → `compileOnly(...)` (le runtime Gradle
+  fournit le stdlib) ; garde `PublishedKotlinStdBoundaryTest`.
+* POM/`.module` sans `kotlin-stdlib` ni `dependencyManagement` ; CI verte.
+* Rapport `.agents/sessions/041-issue5-stdlib-rollout.adoc`.
 
 == Session 039 — ScanWorkspaceTask compatible Configuration Cache (2026-12-15)
 

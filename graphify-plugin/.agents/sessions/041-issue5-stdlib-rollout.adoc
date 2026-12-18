@@ -1,0 +1,34 @@
+= Session 041 — Rollout #5 : frontière kotlin-stdlib
+:session: 41
+:borough: Grand Central (graphify-gradle)
+:date: 2026-12-18
+:commit: ba48b52
+
+== Mission
+
+Suite de capsule S-244 / codebase S-292 (issue #5). `graphify-plugin` publiait
+`kotlin-stdlib-jdk8:2.5.0` ; les consommateurs qui l'appliquent (codebase,
+plantuml, bakery, runner) subissaient la même classe de bug : un
+`build.gradle.kts` sur Gradle 9.9.4 (Kotlin embarqué 2.4.21) ne charge pas le
+plugin. Développement **sans publication de release** (règle de boucle).
+
+== Correctif (commit `ba48b52`)
+
+* `implementation(kotlin("stdlib-jdk8"))` → **`compileOnly(...)`** : le stdlib
+  est fourni par le runtime Gradle, il ne doit pas être publié.
+* Garde `graphify.PublishedKotlinStdBoundaryTest`.
+* Pas de BOM/platform dans ce build : aucune autre source de stdlib publiée.
+
+== Vérifications
+
+* `compileKotlin` / `compileTestKotlin` : BUILD SUCCESSFUL.
+* POM + `.module` générés : **aucune** occurrence `kotlin-stdlib`, aucun
+  `dependencyManagement`.
+* CI `Test` run `50228238474` : **success** (1m46s).
+* Aucun test local, zéro publication, zéro secret.
+
+== Suites (train)
+
+* Le correctif atteindra les consommateurs avec une future version
+  `graphify-plugin` (train), pas dans cette session.
+* Rollout restant : `slider`, `plantuml`, `bakery` (même classe de bug).
