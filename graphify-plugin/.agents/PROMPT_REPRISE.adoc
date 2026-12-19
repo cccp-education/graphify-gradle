@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 042
-:date: 2026-12-18
-:etat: ✅ S-041 — rollout issue #5 : `kotlin-stdlib` en `compileOnly`, plus publié ; POM/`.module` propres ; CI `Test` verte `50228238474`. Développement sans publication (règle de boucle).
+:session: 044
+:date: 2026-12-19
+:etat: ✅ S-043 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
 :epic_actif: aucun (maintenance / rollout transverse #5)
 :epic_suivant: rien de bloquant ; release au train seulement.
 
