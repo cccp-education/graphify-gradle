@@ -200,3 +200,12 @@ Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`
 == Session 039 — ScanWorkspaceTask compatible Configuration Cache
 
 Refactor sans test métier nouveau (le champ `ObjectMapper` est créé dans l'action). Couvert par la CI `graphify` (dogfood `collectAndVerify` sous CC) — verte `49563447393`.
+
+== Session 044 — CNV-21-5 settings plugin + conventions 0.0.57
+
+* Test-only : assertion `settings pins the workspace catalog` de
+  `GraphifyPluginPublicationTest` alignée sur le settings plugin
+  (`education.cccp.build.workspace` + `workspaceConventions` :
+  `catalogVersion =`, `jitpackCatalogVersion =`).
+* Aucun test métier ajouté ou modifié ; aucun test lancé en local (Local = Build) ;
+  preuve = CI manuelle.

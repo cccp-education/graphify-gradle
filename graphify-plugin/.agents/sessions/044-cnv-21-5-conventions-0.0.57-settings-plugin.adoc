@@ -1,0 +1,53 @@
+= Session 044 — CNV-21-5 : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace`
+
+:session: 044
+:date: 2026-12-29
+:statut: ✅ TERMINÉ
+:epic: CNV-21-5 (conventions over configuration) — graphify-gradle
+
+== Mission
+
+Exécuter le cadrage `CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc` :
+migrer `graphify-plugin/settings.gradle.kts` vers le settings plugin
+`education.cccp.build.workspace` `0.0.57`, aligner catalogue/BOM `0.0.268`,
+déclarer les plugins `education.cccp.build.*` sans version, aligner la garde
+`GraphifyPluginPublicationTest`, clôturer la session.
+
+== Livré
+
+* `graphify-plugin/settings.gradle.kts` — réécrit sur le pattern CNV-21-4 :
+  * bootstrap `pluginManagement { repositories { mavenLocal(); gradlePluginPortal(); mavenCentral() } }` ;
+  * plugins `foojay-resolver-convention` `1.0.0`, `nmcp.settings` `1.5.0`,
+    `education.cccp.build.workspace` `0.0.57` ;
+  * bloc `nmcpSettings` tolérant conservé (`ossrhUsername/Password ?: ""`) ;
+  * bloc `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "graphify-plugin" }` ;
+  * canal, dépôts DRM, catalogue `ws`, shim `useModule` et `rootProject.name`
+    supprimés (délégués au settings plugin, `PREFER_SETTINGS`).
+* `graphify-plugin/build.gradle.kts` — versions `0.0.32` retirées des 5 plugins
+  `education.cccp.build.*` (classpath settings) ; `alias(libs.plugins.publish)`
+  conservé versionné (`2.2.1`, absent du classpath settings).
+* `GraphifyPluginPublicationTest` — assertion `settings pins the workspace catalog`
+  alignée sur les données `workspaceConventions` (`catalogVersion =`,
+  `jitpackCatalogVersion =`) et le settings plugin ; garde de version publiée
+  injectée (`graphify.publishedCatalog.graphifyVersion`) préservée.
+
+== Preuves locales (Local = Build)
+
+`./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins --no-daemon --console=plain`
+→ **BUILD SUCCESSFUL** (16 tâches, 0 échec).
+Aucun test/check/build local, aucune publication, aucun tag, aucun bump.
+
+== Surface consommateur
+
+Surface consommateur modifiée ? **non** (build-only / outillage ; version
+publiée `graphify-plugin 0.0.5` inchangée).
+
+== CI
+
+Workflow `workflow_dispatch` `.github/workflows/test.yml` déclenché
+(`gh workflow run test.yml --repo cccp-education/graphify-gradle`) — run
+consigné ci-dessous.
+
+== Blocages
+
+Aucun.

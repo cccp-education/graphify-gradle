@@ -1,5 +1,15 @@
 = Sessions History — Graphify Gradle
 
+== Session 044 — 2026-12-29
+
+Titre:: CNV-21-5 — adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace`
+Settings plugin `0.0.57` + `workspaceConventions` (catalogue 0.0.268, JitPack 0.0.136, conventions JitPack 0.0.19, projectName `graphify-plugin`) ; plugins `education.cccp.build.*` sans version ; garde `GraphifyPluginPublicationTest` alignée ; compiles + ktlint + validatePlugins VERTS ; surface consommateur non modifiée.
+
+|===
+| # | Date | Type | Sujet | Score
+| 044 | 2026-12-29 | build/cross-borough | **CNV-21-5 TERMINÉ** — `settings.gradle.kts` migré vers le settings plugin `education.cccp.build.workspace` 0.0.57 (bootstrap `pluginManagement`, `foojay 1.0.0`, `nmcp.settings 1.5.0`, `nmcpSettings` tolérant conservé, `workspaceConventions` : `catalogVersion = "0.0.268"`, `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`, `projectName = "graphify-plugin"`) ; canal/DRM/ws/shim/rootProject.name délégués au plugin ; versions `0.0.32` retirées des 5 plugins `education.cccp.build.*` (classpath settings) ; `GraphifyPluginPublicationTest` alignée sur `workspaceConventions` (injection de version publiée préservée) ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERTS ; aucun test local, aucune publication, aucun tag, aucun bump. Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`. | 10/10
+|===
+
 == Session 042 — 2026-12-18
 
 Titre:: Re-pin catalogue 0.0.250

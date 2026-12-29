@@ -17,3 +17,13 @@
 * Le champ `private val ObjectMapper` de `ScanWorkspaceTask` cassait la Configuration Cache (`StdDateFormat`/`Locale`) ; créé dans l'action (aucun état de tâche).
 * Cause pré-existante (rouge depuis l'adoption `0.0.31`) ; CI verte `49563447393` (après rerun 429 `io.cucumber:query`).
 * Rapport `.agents/sessions/039-scanworkspace-cc-fix.adoc`.
+
+== Session 044 — 2026-12-29 — CNV-21-5 adoption conventions 0.0.57 + settings plugin
+
+* CNV-21-5 TERMINÉ : settings plugin `education.cccp.build.workspace` `0.0.57`,
+  catalogue/BOM `0.0.268`, plugins `education.cccp.build.*` sans version,
+  garde `GraphifyPluginPublicationTest` alignée.
+* Gates locales VERTS (`compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`) ;
+  surface consommateur non modifiée ; aucune publication.
+* Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.

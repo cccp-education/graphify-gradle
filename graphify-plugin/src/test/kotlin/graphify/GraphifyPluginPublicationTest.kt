@@ -64,12 +64,16 @@ class GraphifyPluginPublicationTest {
     fun `settings pins the workspace catalog`() {
         val settings = pluginDir.resolve("settings.gradle.kts").readText(UTF_8)
 
-        // CNV-17 — single JitPack channel: catalog served by JitPack, no `v` prefix (D2).
+        // CNV-21-5 — the catalog pin is data of the shared settings plugin
+        // `education.cccp.build.workspace` (central/jitpack projection lives in
+        // the conventions plugin, never duplicated in settings.gradle.kts).
         assertThat(settings)
             .withFailMessage(
-                "settings.gradle.kts must pin the JitPack workspace catalog " +
-                    "(com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136)",
-            ).contains("""from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")""")
+                "settings.gradle.kts must apply the workspace settings plugin and supply its catalog data",
+            ).contains("education.cccp.build.workspace")
+            .contains("workspaceConventions")
+            .contains("catalogVersion =")
+            .contains("jitpackCatalogVersion =")
     }
 
     @Test

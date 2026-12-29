@@ -1,54 +1,39 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 044
-:date: 2026-12-19
-:etat: ✅ S-043 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
-:epic_actif: aucun (maintenance / rollout transverse #5)
+:session: 045
+:date: 2026-12-29
+:etat: ✅ S-044 — CNV-21-5 TERMINÉ : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+:epic_actif: aucun (maintenance / rollout transverse CNV-21)
 :epic_suivant: rien de bloquant ; release au train seulement.
 
-== Session 041 — Rollout #5 : frontière kotlin-stdlib (2026-12-18)
+== Session 044 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` (2026-12-29)
 
-* `implementation(kotlin("stdlib-jdk8"))` → `compileOnly(...)` (le runtime Gradle
-  fournit le stdlib) ; garde `PublishedKotlinStdBoundaryTest`.
-* POM/`.module` sans `kotlin-stdlib` ni `dependencyManagement` ; CI verte.
-* Rapport `.agents/sessions/041-issue5-stdlib-rollout.adoc`.
-
-== Session 039 — ScanWorkspaceTask compatible Configuration Cache (2026-12-15)
-
-* Le champ `private val mapper: ObjectMapper` de `ScanWorkspaceTask` cassait la
-  Configuration Cache (`StdDateFormat`/`Locale`). Créé désormais dans l'action
-  (aucun état de tâche), iso-comportement.
-* Cause pré-existante (rouge depuis l'adoption conventions 0.0.31) ; CI
-  `49563447393` verte après rerun d'un 429 transitoire (`io.cucumber:query`).
-* Rapport `.agents/sessions/039-scanworkspace-cc-fix.adoc`.
-
-== Etat (S-037, 2026-11-30)
-
-* Publication : **Maven Central + Gradle Plugin Portal**. JitPack abandonne comme
-  cible (implementation conservee mais **desactivee**).
-* Build : defaut de resolution `central` ; conventions `0.0.20` (Gradle 9.9.1) ;
-  BOM platform `0.0.140`.
-* Detail : Publication graphify-plugin 0.0.5.
+* `settings.gradle.kts` migré : settings plugin `0.0.57`, bootstrap
+  `pluginManagement`, `foojay 1.0.0` + `nmcp.settings 1.5.0`, `nmcpSettings`
+  tolérant conservé, `workspaceConventions { catalogVersion = "0.0.268";
+  jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19";
+  projectName = "graphify-plugin" }`. Canal/DRM/ws/shim/rootProject.name
+  délégués au plugin.
+* `build.gradle.kts` : plugins `education.cccp.build.*` sans version (classpath
+  settings) ; `alias(libs.plugins.publish)` conservé versionné.
+* `GraphifyPluginPublicationTest` : garde catalogue alignée sur
+  `workspaceConventions` ; injection de version publiée préservée.
+* Gates locales (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
+  ktlintCheck validatePlugins`) VERTS ; CI manuelle déclenchée ; aucun test local.
+* Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.
 
 == Rappels
 
 * Local = Build, Tests = CI (aucune suite lancee en local).
-* Rapport de session : `.agents/sessions/037-canal-dual-*.adoc`.
-* Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).
+* Surface consommateur modifiée ? non (build-only, version 0.0.5 inchangée).
 
-== Session 038 — Adoption convention (clôture)
+== Sessions antérieures
 
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `graphify-gradle/graphify-plugin/.agents/sessions/038-conventions-adoption.adoc`.
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
-
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `439fb67`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
-
-== Clôture S-042 — Re-pin catalogue 0.0.250
-
-Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
-Rapport : `.agents/sessions/042-catalog-0.0.250.adoc`.
+* S-043 — re-pin catalogue/BOM 0.0.251 (`help` VERT, aucune publication).
+* S-041 — frontière `kotlin-stdlib` : `compileOnly`, garde
+  `PublishedKotlinStdBoundaryTest`.
+* S-039 — `ScanWorkspaceTask` compatible Configuration Cache (`ObjectMapper`
+  créé dans l'action).
+* S-037 — canal dual Maven Central + Gradle Plugin Portal (JitPack désactivé,
+  défaut `central`), publication graphify-plugin 0.0.5.
+* S-029 — EPIC D5-RACE : version publiée injectée par Gradle, objets purs
+  `graphify.catalog.*`, BDD `publication_hygiene.feature`.
