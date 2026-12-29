@@ -45,8 +45,8 @@ publiée `graphify-plugin 0.0.5` inchangée).
 == CI
 
 Workflow `workflow_dispatch` `.github/workflows/test.yml` déclenché
-(`gh workflow run test.yml --repo cccp-education/graphify-gradle`) — run
-consigné ci-dessous.
+(`gh workflow run test.yml --repo cccp-education/graphify-gradle`) :
+run **`52463337019`** sur `612309e` — **success**.
 
 == Blocages
 

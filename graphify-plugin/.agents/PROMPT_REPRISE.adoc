@@ -18,7 +18,8 @@
 * `GraphifyPluginPublicationTest` : garde catalogue alignée sur
   `workspaceConventions` ; injection de version publiée préservée.
 * Gates locales (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
-  ktlintCheck validatePlugins`) VERTS ; CI manuelle déclenchée ; aucun test local.
+  ktlintCheck validatePlugins`) VERTS ; CI manuelle run `52463337019` verte
+  (commit `612309e`) ; aucun test local.
 * Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.
 
 == Rappels
