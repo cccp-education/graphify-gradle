@@ -1,5 +1,15 @@
 = Sessions History — Graphify Gradle
 
+== Session 045 — 2026-12-29
+
+Titre:: CNV-21-4 — adoption de la convention gelée `education.cccp.build.quality`
+Convention `quality` (0.0.57) appliquée (`allWarningsAsErrors`, explicit API strict, `abiValidation()`, locking) ; explicit API corrigé sur 15 fichiers (73 déclarations) ; `api/graphify-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile` ; gates locales VERTS ; surface consommateur non modifiée.
+
+|===
+| # | Date | Type | Sujet | Score
+| 045 | 2026-12-29 | build/cross-borough | **CNV-21-4 TERMINÉ** — `id("education.cccp.build.quality")` ajouté dans `graphify-plugin/build.gradle.kts` (conventions 0.0.57) ; explicit API strict sur les 15 fichiers `src/main/kotlin/graphify.*` (73 déclarations rendues explicites — visibilité `public`, types de retour/propriété — comportement identique) ; 0 warning (`allWarningsAsErrors` sur `main`/`test`/`functionalTest`) ; `api/graphify-plugin.api` (`updateKotlinAbi`) + `gradle.lockfile` + `settings-gradle.lockfile` (`dependencies --write-locks`) commités ; garde `GraphifyPluginPublicationTest` intacte ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; aucun test local, aucune publication, aucun tag, aucun bump. Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`. | 10/10
+|===
+
 == Session 044 — 2026-12-29
 
 Titre:: CNV-21-5 — adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace`

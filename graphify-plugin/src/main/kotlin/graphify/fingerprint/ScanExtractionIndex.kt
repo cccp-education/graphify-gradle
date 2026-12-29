@@ -16,17 +16,17 @@ import java.nio.file.attribute.BasicFileAttributes
  * The index owns no policy beyond reuse: assembling the graph from the cached
  * extractions stays the producer's job.
  */
-class ScanExtractionIndex(
+public class ScanExtractionIndex(
     private val previous: ScanCache = ScanCache(),
     private val incremental: Boolean = false,
 ) {
-    data class Stats(
+    public data class Stats(
         val trusted: Int = 0,
         val reusedByHash: Int = 0,
         val parsed: Int = 0,
     ) {
-        val reused: Int get() = trusted + reusedByHash
-        val total: Int get() = trusted + reusedByHash + parsed
+        public val reused: Int get() = trusted + reusedByHash
+        public val total: Int get() = trusted + reusedByHash + parsed
     }
 
     private data class Entry(
@@ -41,9 +41,9 @@ class ScanExtractionIndex(
 
     private var current: Stats = Stats()
 
-    val stats: Stats get() = current
+    public val stats: Stats get() = current
 
-    fun extraction(
+    public fun extraction(
         file: Path,
         relativePath: String,
     ): FileExtraction {
@@ -97,7 +97,7 @@ class ScanExtractionIndex(
         return fingerprint to FileExtractor.extract(file.fileName.toString(), content)
     }
 
-    fun updatedCache(livePaths: Set<String>): ScanCache {
+    public fun updatedCache(livePaths: Set<String>): ScanCache {
         var cache = ScanCache()
         for ((path, entry) in entries) {
             cache = cache.record(path, entry.fingerprint, entry.extraction)

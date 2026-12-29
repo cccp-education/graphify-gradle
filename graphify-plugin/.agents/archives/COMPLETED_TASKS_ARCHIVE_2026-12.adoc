@@ -27,3 +27,14 @@
   `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`) ;
   surface consommateur non modifiée ; aucune publication.
 * Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.
+
+== Session 045 — 2026-12-29 — CNV-21-4 convention `quality`
+
+* CNV-21-4 TERMINÉ : `education.cccp.build.quality` (0.0.57) appliquée
+  (`allWarningsAsErrors`, explicit API strict, `abiValidation()`, locking).
+* Explicit API corrigé sur 15 fichiers (73 déclarations) ; `api/graphify-plugin.api`
+  + `gradle.lockfile` + `settings-gradle.lockfile` ; gates locales VERTS
+  (`compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`) ; surface consommateur
+  non modifiée ; aucune publication.
+* Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.

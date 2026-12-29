@@ -209,3 +209,11 @@ Refactor sans test métier nouveau (le champ `ObjectMapper` est créé dans l'ac
   `catalogVersion =`, `jitpackCatalogVersion =`).
 * Aucun test métier ajouté ou modifié ; aucun test lancé en local (Local = Build) ;
   preuve = CI manuelle.
+
+== Session 045 — CNV-21-4 convention `quality` (explicit API, ABI, locking)
+
+* Aucun test modifié ; explicit API strict sur `src/main/kotlin` (15 fichiers,
+  73 déclarations rendues explicites, comportement identique) ; 0 warning.
+* `api/graphify-plugin.api` généré (`updateKotlinAbi`) ; `gradle.lockfile` +
+  `settings-gradle.lockfile` générés (`dependencies --write-locks`).
+* Aucun test lancé en local (Local = Build) ; preuve = CI manuelle.

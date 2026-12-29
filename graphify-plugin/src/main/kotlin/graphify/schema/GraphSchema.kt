@@ -15,7 +15,7 @@ import graphify.model.GraphModel
  * those literals. Switching to the Understand-Anything plural spelling later
  * is a one-table change here, with no impact on the producers.
  */
-object GraphSchema {
+public object GraphSchema {
     private val nodeAliases: Map<String, String> =
         mapOf(
             "dir" to NodeType.DIRECTORY.wire,
@@ -39,7 +39,7 @@ object GraphSchema {
             "contains_file" to EdgeType.CONTAINS.wire,
         )
 
-    val reservedNodeTypes: Set<String> =
+    public val reservedNodeTypes: Set<String> =
         setOf(
             "domain",
             "flow",
@@ -50,7 +50,7 @@ object GraphSchema {
             "concept",
         )
 
-    val reservedEdgeTypes: Set<String> =
+    public val reservedEdgeTypes: Set<String> =
         setOf(
             "depends_on",
             "deploys",
@@ -61,14 +61,14 @@ object GraphSchema {
     private val canonicalNodeWires: Set<String> = NodeType.entries.map { it.wire }.toSet()
     private val canonicalEdgeWires: Set<String> = EdgeType.entries.map { it.wire }.toSet()
 
-    fun canonicalizeNodeType(raw: String): String {
+    public fun canonicalizeNodeType(raw: String): String {
         if (raw in canonicalNodeWires) return raw
         val normalized = normalize(raw)
         if (normalized in canonicalNodeWires) return normalized
         return nodeAliases[normalized] ?: raw
     }
 
-    fun canonicalizeEdgeType(raw: String): String {
+    public fun canonicalizeEdgeType(raw: String): String {
         if (raw in canonicalEdgeWires) return raw
         val normalized = normalize(raw)
         if (normalized in canonicalEdgeWires) return normalized
@@ -80,7 +80,7 @@ object GraphSchema {
      * `graph.json` (legacy spelling) so every type is normalised in one pass.
      * Unknown types and every non-type field are preserved untouched.
      */
-    fun canonicalize(model: GraphModel): GraphModel =
+    public fun canonicalize(model: GraphModel): GraphModel =
         model.copy(
             nodes =
                 model.nodes.map { node ->

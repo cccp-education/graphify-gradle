@@ -9,11 +9,11 @@ package graphify.fingerprint
  * lets an untouched file reuse a parse it never produced, and lets identical
  * content be parsed once regardless of how many paths hold it.
  */
-data class ScanCache(
+public data class ScanCache(
     val fingerprints: Map<String, FileFingerprint> = emptyMap(),
     val extractions: Map<String, FileExtraction> = emptyMap(),
 ) {
-    fun record(
+    public fun record(
         path: String,
         fingerprint: FileFingerprint,
         extraction: FileExtraction,
@@ -23,7 +23,7 @@ data class ScanCache(
             extractions = extractions + (fingerprint.sha256 to extraction),
         )
 
-    fun isFastUnchanged(
+    public fun isFastUnchanged(
         path: String,
         size: Long,
         mtime: Long,
@@ -33,7 +33,7 @@ data class ScanCache(
      * Extraction reuse through the fast path: the path is known *and* its
      * fingerprint still holds, so the cached content hash is trusted.
      */
-    fun extractionFor(
+    public fun extractionFor(
         path: String,
         size: Long,
         mtime: Long,
@@ -43,14 +43,14 @@ data class ScanCache(
         return extraction(fingerprint.sha256)
     }
 
-    fun extraction(sha256: String): FileExtraction? = extractions[sha256]
+    public fun extraction(sha256: String): FileExtraction? = extractions[sha256]
 
     /**
      * Drops fingerprints of paths that no longer exist and every extraction
      * no surviving fingerprint refers to, so the cache never grows without
      * bound across renames and deletions.
      */
-    fun prunedTo(livePaths: Set<String>): ScanCache {
+    public fun prunedTo(livePaths: Set<String>): ScanCache {
         val liveFingerprints = fingerprints.filterKeys { it in livePaths }
         val liveHashes = liveFingerprints.values.map { it.sha256 }.toSet()
         return ScanCache(

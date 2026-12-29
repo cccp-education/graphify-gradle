@@ -8,7 +8,7 @@ package graphify.fingerprint
  * result is a function of `(name, content)` alone and can be memoised by
  * content hash.
  */
-object FileExtractor {
+public object FileExtractor {
     private val kotlinImportRegex = Regex("""^import\s+([\w.]+)""", RegexOption.MULTILINE)
 
     private val adocLinkRegex = Regex("""(?:link|include|xref|image):([^\[\]\s]+)\[""")
@@ -24,7 +24,7 @@ object FileExtractor {
     private val kotlinExtensions = setOf("kt", "kts")
     private val adocExtensions = setOf("adoc", "ad")
 
-    fun extract(
+    public fun extract(
         fileName: String,
         content: String,
     ): FileExtraction {
@@ -41,25 +41,25 @@ object FileExtractor {
         )
     }
 
-    fun kotlinImports(content: String): List<String> = kotlinImportRegex.findAll(content).map { it.groupValues[1] }.toList()
+    public fun kotlinImports(content: String): List<String> = kotlinImportRegex.findAll(content).map { it.groupValues[1] }.toList()
 
-    fun adocReferences(content: String): List<String> {
+    public fun adocReferences(content: String): List<String> {
         val refs = mutableListOf<String>()
         refs.addAll(adocLinkRegex.findAll(content).map { it.groupValues[1] }.toList())
         refs.addAll(adocPathRegex.findAll(content).map { it.groupValues[1] }.toList())
         return refs
     }
 
-    fun tocReferences(content: String): List<String> = tocCellRegex.findAll(content).map { it.groupValues[1] }.toList()
+    public fun tocReferences(content: String): List<String> = tocCellRegex.findAll(content).map { it.groupValues[1] }.toList()
 
-    fun agentReferences(content: String): List<String> =
+    public fun agentReferences(content: String): List<String> =
         agentReferenceRegex
             .findAll(content)
             .map { it.value }
             .filter { it.contains("/") }
             .toList()
 
-    fun sections(content: String): List<SectionExtraction> {
+    public fun sections(content: String): List<SectionExtraction> {
         val sections = mutableListOf<SectionExtraction>()
         var lineNumber = 0
         for (line in content.lines()) {

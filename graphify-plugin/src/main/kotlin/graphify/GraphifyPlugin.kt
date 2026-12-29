@@ -3,7 +3,7 @@ package graphify
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
-class GraphifyPlugin : Plugin<Project> {
+public class GraphifyPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val extension = project.extensions.create("graphify", GraphifyExtension::class.java)
 

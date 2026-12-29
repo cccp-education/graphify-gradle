@@ -1,7 +1,7 @@
 package graphify.schema
 
-enum class EdgeType(
-    val wire: String,
+public enum class EdgeType(
+    public val wire: String,
 ) {
     CONTAINS("contains"),
     IMPORT("import"),

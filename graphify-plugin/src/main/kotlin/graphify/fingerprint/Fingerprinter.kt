@@ -12,19 +12,19 @@ import java.security.MessageDigest
  * only digests a file once the fast check has failed, keeping the common case
  * I/O-free.
  */
-object Fingerprinter {
-    fun fingerprint(file: Path): FileFingerprint =
+public object Fingerprinter {
+    public fun fingerprint(file: Path): FileFingerprint =
         FileFingerprint(
             size = Files.size(file),
             mtime = Files.getLastModifiedTime(file).toMillis(),
             sha256 = sha256(file),
         )
 
-    fun sha256(file: Path): String = digest(Files.readAllBytes(file))
+    public fun sha256(file: Path): String = digest(Files.readAllBytes(file))
 
-    fun sha256(file: File): String = sha256(file.toPath())
+    public fun sha256(file: File): String = sha256(file.toPath())
 
-    fun digest(bytes: ByteArray): String =
+    public fun digest(bytes: ByteArray): String =
         MessageDigest
             .getInstance("SHA-256")
             .digest(bytes)

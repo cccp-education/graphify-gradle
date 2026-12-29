@@ -13,15 +13,15 @@ import java.io.File
  * corrupted file — or one written by an unknown schema version — degrades to an
  * empty cache so the caller silently falls back to a full scan.
  */
-object ScanCacheStore {
-    const val VERSION = 1
+public object ScanCacheStore {
+    public const val VERSION: Int = 1
 
     private val mapper: ObjectMapper =
         ObjectMapper()
             .setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL)
             .registerKotlinModule()
 
-    fun load(file: File): ScanCache {
+    public fun load(file: File): ScanCache {
         if (!file.isFile) return ScanCache()
         return try {
             val document = mapper.readValue<ScanCacheDocument>(file)
@@ -35,7 +35,7 @@ object ScanCacheStore {
         }
     }
 
-    fun save(
+    public fun save(
         file: File,
         cache: ScanCache,
     ) {
@@ -49,7 +49,7 @@ object ScanCacheStore {
         mapper.writerWithDefaultPrettyPrinter().writeValue(file, document)
     }
 
-    data class ScanCacheDocument(
+    public data class ScanCacheDocument(
         val version: Int = VERSION,
         val fingerprints: Map<String, FileFingerprint> = emptyMap(),
         val extractions: Map<String, FileExtraction> = emptyMap(),

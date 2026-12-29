@@ -1,0 +1,56 @@
+= Cadrage CNV-21-4 — Adoption de la convention gelée `education.cccp.build.quality`
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (S-045)
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: graphify-gradle
+:plugin: graphify-plugin
+:pilote: bureau-gradle (session 009), document-gradle (session 347)
+
+== Contexte
+
+Le borough `graphify-gradle` a adopté en session 044 le settings plugin
+`education.cccp.build.workspace` (conventions `0.0.57`, catalogue `0.0.268`) et
+déclare ses plugins conventions sans version. La convention gelée
+`education.cccp.build.quality` (CNV-21-4, conventions `0.0.57`) n'est pas encore
+appliquée : le build ne porte ni `allWarningsAsErrors`, ni explicit API strict,
+ni validation ABI, ni dependency locking.
+
+Le pilote `bureau-gradle` (session 009) a livré le patron : ajout de
+`id("education.cccp.build.quality")` dans `plugins {}`, correction de l'explicit
+API, génération de `api/*.api` (`updateKotlinAbi`) et des lockfiles
+(`dependencies --write-locks` + `settings-gradle.lockfile`).
+
+== Objectif
+
+. Ajouter `id("education.cccp.build.quality")` dans `graphify-plugin/build.gradle.kts`
+  (`plugins {}`) — la convention s'active sur `org.jetbrains.kotlin.jvm` et `java`,
+  tous deux présents (`java-library` + plugin Gradle Kotlin).
+. Corriger l'explicit API strict sur `compileKotlin` (`src/main/kotlin`, 15 fichiers
+  `graphify.*`) : visibilité `public` explicite et types de retour / types de
+  propriété explicites. Comportement identique.
+. Corriger tous les warnings (`allWarningsAsErrors` sur toutes les compilations
+  Kotlin, `main` + `test` + `functionalTest`).
+. Générer `api/graphify-plugin.api` via `./gradlew updateKotlinAbi` et le commiter.
+. Générer `gradle.lockfile` et `settings-gradle.lockfile` via
+  `./gradlew dependencies --write-locks` (et `help --write-locks` si nécessaire).
+. Préserver la garde locale `GraphifyPluginPublicationTest` (versions injectées
+  par Gradle).
+. Vérifs locales (Local = Build, AUCUN test local) : `compileKotlin`,
+  `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi` VERTS.
+. Déclencher la CI manuelle `test.yml` (`workflow_dispatch`, input `note`) et
+  consigner le run.
+. Clôture session 045 (8 étapes) : rapport
+  `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`, `PROMPT_REPRISE.adoc`,
+  `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/TEST_COVERAGE_ANALYSIS.adoc`, archive mensuelle, backlog synchronisé,
+  ligne « surface consommateur modifiée ? non ».
+. Commit/push conventionnel autorisé (repo public) ; aucun bump/publication/tag.
+
+== Critères d'acceptation
+
+* `education.cccp.build.quality` appliquée, compiles + ktlint + `validatePlugins`
+  + `checkKotlinAbi` VERTS.
+* `api/*.api`, `gradle.lockfile`, `settings-gradle.lockfile` commités.
+* Aucun test local exécuté ; zéro secret ; aucun bump/publication/tag.
+* CI manuelle verte, arbre propre.

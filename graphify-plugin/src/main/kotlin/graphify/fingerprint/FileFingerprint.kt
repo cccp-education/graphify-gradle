@@ -8,12 +8,12 @@ package graphify.fingerprint
  * is unchanged but whose mtime moved (git checkout, tar restore) still reuses
  * its previous parse.
  */
-data class FileFingerprint(
+public data class FileFingerprint(
     val size: Long,
     val mtime: Long,
     val sha256: String,
 ) {
-    fun matches(
+    public fun matches(
         size: Long,
         mtime: Long,
     ): Boolean = this.size == size && this.mtime == mtime

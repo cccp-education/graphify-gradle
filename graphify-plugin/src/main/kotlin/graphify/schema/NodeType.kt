@@ -1,7 +1,7 @@
 package graphify.schema
 
-enum class NodeType(
-    val wire: String,
+public enum class NodeType(
+    public val wire: String,
 ) {
     PROJECT("project"),
     DIRECTORY("directory"),

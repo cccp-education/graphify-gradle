@@ -31,24 +31,24 @@ import kotlin.io.path.isDirectory
 import kotlin.io.path.isRegularFile
 
 @DisableCachingByDefault(because = "File system scan varies between environments")
-open class ScanWorkspaceTask : DefaultTask() {
+public open class ScanWorkspaceTask : DefaultTask() {
     @get:Internal
-    lateinit var rootDir: File
+    public lateinit var rootDir: File
 
     @get:Internal
-    lateinit var outputFile: File
+    public lateinit var outputFile: File
 
     @get:Internal
-    var excludePatterns: List<String> = emptyList()
+    public var excludePatterns: List<String> = emptyList()
 
     @get:Internal
-    var incremental: Boolean = false
+    public var incremental: Boolean = false
 
     @get:Internal
-    var cacheFile: File? = null
+    public var cacheFile: File? = null
 
     @TaskAction
-    fun scan() {
+    public fun scan() {
         val root = rootDir.toPath()
         val output = outputFile
 

@@ -15,19 +15,19 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
  * Tolerance is delivered by bumping the dependency, not by editing consumers.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class GraphModel(
+public data class GraphModel(
     val schemaVersion: Int = SCHEMA_VERSION,
     val nodes: List<GraphNode> = emptyList(),
     val edges: List<GraphEdge> = emptyList(),
     val communities: List<GraphCommunity> = emptyList(),
 ) {
-    companion object {
-        const val SCHEMA_VERSION: Int = 1
+    public companion object {
+        public const val SCHEMA_VERSION: Int = 1
     }
 }
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class GraphNode(
+public data class GraphNode(
     val id: String,
     val label: String,
     val type: String,
@@ -36,7 +36,7 @@ data class GraphNode(
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class GraphEdge(
+public data class GraphEdge(
     val source: String,
     val target: String,
     val type: String,
@@ -44,7 +44,7 @@ data class GraphEdge(
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class GraphCommunity(
+public data class GraphCommunity(
     val id: String,
     val label: String,
     val size: Int,

@@ -1,34 +1,32 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 045
+:session: 046
 :date: 2026-12-29
-:etat: ✅ S-044 — CNV-21-5 TERMINÉ : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+:etat: ✅ S-045 — CNV-21-4 TERMINÉ : convention gelée `education.cccp.build.quality` adoptée (explicit API, ABI, locking) ; compiles + ktlint + validatePlugins + checkKotlinAbi VERTS ; aucune publication.
 :epic_actif: aucun (maintenance / rollout transverse CNV-21)
 :epic_suivant: rien de bloquant ; release au train seulement.
 
-== Session 044 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` (2026-12-29)
+== Session 045 — CNV-21-4 : convention `quality` (2026-12-29)
 
-* `settings.gradle.kts` migré : settings plugin `0.0.57`, bootstrap
-  `pluginManagement`, `foojay 1.0.0` + `nmcp.settings 1.5.0`, `nmcpSettings`
-  tolérant conservé, `workspaceConventions { catalogVersion = "0.0.268";
-  jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19";
-  projectName = "graphify-plugin" }`. Canal/DRM/ws/shim/rootProject.name
-  délégués au plugin.
-* `build.gradle.kts` : plugins `education.cccp.build.*` sans version (classpath
-  settings) ; `alias(libs.plugins.publish)` conservé versionné.
-* `GraphifyPluginPublicationTest` : garde catalogue alignée sur
-  `workspaceConventions` ; injection de version publiée préservée.
+* `build.gradle.kts` : `id("education.cccp.build.quality")` ajouté
+  (`allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
+* Explicit API strict sur les 15 fichiers `src/main/kotlin/graphify.*`
+  (73 déclarations rendues explicites, comportement identique) ; 0 warning.
+* `api/graphify-plugin.api` (`updateKotlinAbi`) + `gradle.lockfile` +
+  `settings-gradle.lockfile` (`dependencies --write-locks`) commités.
+* Garde `GraphifyPluginPublicationTest` intacte (versions injectées préservées).
 * Gates locales (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
-  ktlintCheck validatePlugins`) VERTS ; CI manuelle run `52463337019` verte
-  (commit `612309e`) ; aucun test local.
-* Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.
+  ktlintCheck validatePlugins checkKotlinAbi`) VERTS ; aucun test local.
+* Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.
 
 == Rappels
 
 * Local = Build, Tests = CI (aucune suite lancee en local).
-* Surface consommateur modifiée ? non (build-only, version 0.0.5 inchangée).
+* Surface consommateur modifiée ? non (version 0.0.5 inchangée).
 
 == Sessions antérieures
 
+* S-044 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace`.
 * S-043 — re-pin catalogue/BOM 0.0.251 (`help` VERT, aucune publication).
 * S-041 — frontière `kotlin-stdlib` : `compileOnly`, garde
   `PublishedKotlinStdBoundaryTest`.

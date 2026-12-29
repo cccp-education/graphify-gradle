@@ -10,7 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore
  * subsection hierarchy) is resolved by the producer at assembly time and is
  * deliberately absent from the cache.
  */
-data class FileExtraction(
+public data class FileExtraction(
     val imports: List<String> = emptyList(),
     val adocReferences: List<String> = emptyList(),
     val tocReferences: List<String> = emptyList(),
@@ -18,7 +18,7 @@ data class FileExtraction(
     val sections: List<SectionExtraction> = emptyList(),
 ) {
     @get:JsonIgnore
-    val isEmpty: Boolean
+    public val isEmpty: Boolean
         get() =
             imports.isEmpty() &&
                 adocReferences.isEmpty() &&
@@ -26,12 +26,12 @@ data class FileExtraction(
                 agentReferences.isEmpty() &&
                 sections.isEmpty()
 
-    companion object {
-        val EMPTY = FileExtraction()
+    public companion object {
+        public val EMPTY: FileExtraction = FileExtraction()
     }
 }
 
-data class SectionExtraction(
+public data class SectionExtraction(
     val title: String,
     val level: Int,
     val line: Int,

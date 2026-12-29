@@ -1,0 +1,56 @@
+= Session 045 — CNV-21-4 : adoption de la convention gelée `education.cccp.build.quality`
+
+:session: 045
+:date: 2026-12-29
+:statut: ✅ TERMINÉ — build-only, aucun test modifié, aucun bump, aucune publication
+:epic: CNV-21-4 (conventions over configuration) — graphify-gradle
+:pilotes: bureau-gradle (session 009), document-gradle (session 347)
+
+== Mission
+
+Exécuter le cadrage `CADRAGE_CNV_21_4_QUALITY.adoc` : appliquer la convention
+gelée `education.cccp.build.quality` (conventions `0.0.57`) dans
+`graphify-plugin/build.gradle.kts`, corriger l'explicit API strict sur
+`src/main/kotlin` (15 fichiers `graphify.*`), corriger les warnings
+(`allWarningsAsErrors`), générer `api/graphify-plugin.api` et les lockfiles,
+puis clôturer la session.
+
+== Livré
+
+* `graphify-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
+  La convention active `allWarningsAsErrors`, `-Xexplicit-api=strict` sur
+  `compileKotlin`, `abiValidation()` et `dependencyLocking.lockAllConfigurations()`.
+* Explicit API strict (`src/main/kotlin`) : **73 déclarations** rendues explicites
+  sur les **15 fichiers** `graphify.*` (visibilité `public` explicite, types de
+  retour/propriété explicites pour `FileExtraction.isEmpty`,
+  `ScanCacheStore.VERSION`, etc.). Aucun changement de comportement.
+* Warnings de compilation Kotlin : **0 warning** sur `main`, `test` et
+  `functionalTest` (aucune correction nécessaire, `allWarningsAsErrors` actif).
+* `api/graphify-plugin.api` généré par `./gradlew updateKotlinAbi` et commité.
+* `gradle.lockfile` (236 lignes) et `settings-gradle.lockfile` (5 lignes)
+  générés par `./gradlew dependencies --write-locks` (aucun `help --write-locks`
+  nécessaire).
+* Garde locale `GraphifyPluginPublicationTest` intacte (versions injectées par
+  Gradle préservées).
+
+== Preuves locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --console=plain
+BUILD SUCCESSFUL (18 tâches, 0 échec)
+----
+
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* `surface consommateur modifiée ? **non**` (aucune surface API retirée ou
+  modifiée, seules les visibilités explicites sont ajoutées ; version publiée
+  `graphify-plugin 0.0.5` inchangée).
+
+== CI
+
+CI manuelle en attente (workflow `workflow_dispatch` `.github/workflows/test.yml`,
+input `note`).
+
+== Blocages
+
+Aucun.

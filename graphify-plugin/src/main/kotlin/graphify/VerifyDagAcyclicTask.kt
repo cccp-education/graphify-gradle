@@ -8,15 +8,15 @@ import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 @DisableCachingByDefault(because = "DAG verification depends on workspace state across projects")
-open class VerifyDagAcyclicTask : DefaultTask() {
+public open class VerifyDagAcyclicTask : DefaultTask() {
     @get:Input
-    lateinit var dagLevels: Map<String, Int>
+    public lateinit var dagLevels: Map<String, Int>
 
     @get:Input
-    lateinit var foundryDir: String
+    public lateinit var foundryDir: String
 
     @TaskAction
-    fun verify() {
+    public fun verify() {
         val foundry = File(foundryDir)
         val projectDirs = foundry.listFiles { f: File -> f.isDirectory } ?: emptyArray()
         val violations = mutableListOf<String>()

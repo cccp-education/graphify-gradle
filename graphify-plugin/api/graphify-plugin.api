@@ -1,0 +1,303 @@
+public class graphify/GraphifyExtension {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getCacheFile ()Lorg/gradle/api/provider/Property;
+	public final fun getDagLevels ()Lorg/gradle/api/provider/MapProperty;
+	public final fun getExcludePatterns ()Lorg/gradle/api/provider/ListProperty;
+	public final fun getFoundryDir ()Lorg/gradle/api/provider/Property;
+	public final fun getIncremental ()Lorg/gradle/api/provider/Property;
+	public final fun getOutputFile ()Lorg/gradle/api/provider/Property;
+	public final fun getRootDir ()Lorg/gradle/api/provider/Property;
+}
+
+public final class graphify/GraphifyPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public class graphify/ScanWorkspaceTask : org/gradle/api/DefaultTask {
+	public field outputFile Ljava/io/File;
+	public field rootDir Ljava/io/File;
+	public fun <init> ()V
+	public final fun getCacheFile ()Ljava/io/File;
+	public final fun getExcludePatterns ()Ljava/util/List;
+	public final fun getIncremental ()Z
+	public final fun getOutputFile ()Ljava/io/File;
+	public final fun getRootDir ()Ljava/io/File;
+	public final fun scan ()V
+	public final fun setCacheFile (Ljava/io/File;)V
+	public final fun setExcludePatterns (Ljava/util/List;)V
+	public final fun setIncremental (Z)V
+	public final fun setOutputFile (Ljava/io/File;)V
+	public final fun setRootDir (Ljava/io/File;)V
+}
+
+public class graphify/VerifyDagAcyclicTask : org/gradle/api/DefaultTask {
+	public field dagLevels Ljava/util/Map;
+	public field foundryDir Ljava/lang/String;
+	public fun <init> ()V
+	public final fun getDagLevels ()Ljava/util/Map;
+	public final fun getFoundryDir ()Ljava/lang/String;
+	public final fun setDagLevels (Ljava/util/Map;)V
+	public final fun setFoundryDir (Ljava/lang/String;)V
+	public final fun verify ()V
+}
+
+public final class graphify/fingerprint/FileExtraction {
+	public static final field Companion Lgraphify/fingerprint/FileExtraction$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lgraphify/fingerprint/FileExtraction;
+	public static synthetic fun copy$default (Lgraphify/fingerprint/FileExtraction;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lgraphify/fingerprint/FileExtraction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdocReferences ()Ljava/util/List;
+	public final fun getAgentReferences ()Ljava/util/List;
+	public final fun getImports ()Ljava/util/List;
+	public final fun getSections ()Ljava/util/List;
+	public final fun getTocReferences ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/fingerprint/FileExtraction$Companion {
+	public final fun getEMPTY ()Lgraphify/fingerprint/FileExtraction;
+}
+
+public final class graphify/fingerprint/FileExtractor {
+	public static final field INSTANCE Lgraphify/fingerprint/FileExtractor;
+	public final fun adocReferences (Ljava/lang/String;)Ljava/util/List;
+	public final fun agentReferences (Ljava/lang/String;)Ljava/util/List;
+	public final fun extract (Ljava/lang/String;Ljava/lang/String;)Lgraphify/fingerprint/FileExtraction;
+	public final fun kotlinImports (Ljava/lang/String;)Ljava/util/List;
+	public final fun sections (Ljava/lang/String;)Ljava/util/List;
+	public final fun tocReferences (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class graphify/fingerprint/FileFingerprint {
+	public fun <init> (JJLjava/lang/String;)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (JJLjava/lang/String;)Lgraphify/fingerprint/FileFingerprint;
+	public static synthetic fun copy$default (Lgraphify/fingerprint/FileFingerprint;JJLjava/lang/String;ILjava/lang/Object;)Lgraphify/fingerprint/FileFingerprint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMtime ()J
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public final fun matches (JJ)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/fingerprint/Fingerprinter {
+	public static final field INSTANCE Lgraphify/fingerprint/Fingerprinter;
+	public final fun digest ([B)Ljava/lang/String;
+	public final fun fingerprint (Ljava/nio/file/Path;)Lgraphify/fingerprint/FileFingerprint;
+	public final fun sha256 (Ljava/io/File;)Ljava/lang/String;
+	public final fun sha256 (Ljava/nio/file/Path;)Ljava/lang/String;
+}
+
+public final class graphify/fingerprint/ScanCache {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;Ljava/util/Map;)Lgraphify/fingerprint/ScanCache;
+	public static synthetic fun copy$default (Lgraphify/fingerprint/ScanCache;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lgraphify/fingerprint/ScanCache;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun extraction (Ljava/lang/String;)Lgraphify/fingerprint/FileExtraction;
+	public final fun extractionFor (Ljava/lang/String;JJ)Lgraphify/fingerprint/FileExtraction;
+	public final fun getExtractions ()Ljava/util/Map;
+	public final fun getFingerprints ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun isFastUnchanged (Ljava/lang/String;JJ)Z
+	public final fun prunedTo (Ljava/util/Set;)Lgraphify/fingerprint/ScanCache;
+	public final fun record (Ljava/lang/String;Lgraphify/fingerprint/FileFingerprint;Lgraphify/fingerprint/FileExtraction;)Lgraphify/fingerprint/ScanCache;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/fingerprint/ScanCacheStore {
+	public static final field INSTANCE Lgraphify/fingerprint/ScanCacheStore;
+	public static final field VERSION I
+	public final fun load (Ljava/io/File;)Lgraphify/fingerprint/ScanCache;
+	public final fun save (Ljava/io/File;Lgraphify/fingerprint/ScanCache;)V
+}
+
+public final class graphify/fingerprint/ScanCacheStore$ScanCacheDocument {
+	public fun <init> ()V
+	public fun <init> (ILjava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (ILjava/util/Map;Ljava/util/Map;)Lgraphify/fingerprint/ScanCacheStore$ScanCacheDocument;
+	public static synthetic fun copy$default (Lgraphify/fingerprint/ScanCacheStore$ScanCacheDocument;ILjava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lgraphify/fingerprint/ScanCacheStore$ScanCacheDocument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtractions ()Ljava/util/Map;
+	public final fun getFingerprints ()Ljava/util/Map;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/fingerprint/ScanExtractionIndex {
+	public fun <init> ()V
+	public fun <init> (Lgraphify/fingerprint/ScanCache;Z)V
+	public synthetic fun <init> (Lgraphify/fingerprint/ScanCache;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun extraction (Ljava/nio/file/Path;Ljava/lang/String;)Lgraphify/fingerprint/FileExtraction;
+	public final fun getStats ()Lgraphify/fingerprint/ScanExtractionIndex$Stats;
+	public final fun updatedCache (Ljava/util/Set;)Lgraphify/fingerprint/ScanCache;
+}
+
+public final class graphify/fingerprint/ScanExtractionIndex$Stats {
+	public fun <init> ()V
+	public fun <init> (III)V
+	public synthetic fun <init> (IIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (III)Lgraphify/fingerprint/ScanExtractionIndex$Stats;
+	public static synthetic fun copy$default (Lgraphify/fingerprint/ScanExtractionIndex$Stats;IIIILjava/lang/Object;)Lgraphify/fingerprint/ScanExtractionIndex$Stats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getParsed ()I
+	public final fun getReused ()I
+	public final fun getReusedByHash ()I
+	public final fun getTotal ()I
+	public final fun getTrusted ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/fingerprint/SectionExtraction {
+	public fun <init> (Ljava/lang/String;II)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;II)Lgraphify/fingerprint/SectionExtraction;
+	public static synthetic fun copy$default (Lgraphify/fingerprint/SectionExtraction;Ljava/lang/String;IIILjava/lang/Object;)Lgraphify/fingerprint/SectionExtraction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLevel ()I
+	public final fun getLine ()I
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/model/GraphCommunity {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;I)Lgraphify/model/GraphCommunity;
+	public static synthetic fun copy$default (Lgraphify/model/GraphCommunity;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lgraphify/model/GraphCommunity;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSize ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/model/GraphEdge {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lgraphify/model/GraphEdge;
+	public static synthetic fun copy$default (Lgraphify/model/GraphEdge;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lgraphify/model/GraphEdge;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/model/GraphModel {
+	public static final field Companion Lgraphify/model/GraphModel$Companion;
+	public static final field SCHEMA_VERSION I
+	public fun <init> ()V
+	public fun <init> (ILjava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;Ljava/util/List;Ljava/util/List;)Lgraphify/model/GraphModel;
+	public static synthetic fun copy$default (Lgraphify/model/GraphModel;ILjava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lgraphify/model/GraphModel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommunities ()Ljava/util/List;
+	public final fun getEdges ()Ljava/util/List;
+	public final fun getNodes ()Ljava/util/List;
+	public final fun getSchemaVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/model/GraphModel$Companion {
+}
+
+public final class graphify/model/GraphNode {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lgraphify/model/GraphNode;
+	public static synthetic fun copy$default (Lgraphify/model/GraphNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lgraphify/model/GraphNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommunity ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMetadata ()Ljava/util/Map;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/schema/EdgeType : java/lang/Enum {
+	public static final field AGENT_REFERENCE Lgraphify/schema/EdgeType;
+	public static final field CONTAINS Lgraphify/schema/EdgeType;
+	public static final field HAS_SECTION Lgraphify/schema/EdgeType;
+	public static final field IMPORT Lgraphify/schema/EdgeType;
+	public static final field REFERENCE Lgraphify/schema/EdgeType;
+	public static final field SUBSECTION Lgraphify/schema/EdgeType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWire ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lgraphify/schema/EdgeType;
+	public static fun values ()[Lgraphify/schema/EdgeType;
+}
+
+public final class graphify/schema/GraphSchema {
+	public static final field INSTANCE Lgraphify/schema/GraphSchema;
+	public final fun canonicalize (Lgraphify/model/GraphModel;)Lgraphify/model/GraphModel;
+	public final fun canonicalizeEdgeType (Ljava/lang/String;)Ljava/lang/String;
+	public final fun canonicalizeNodeType (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getReservedEdgeTypes ()Ljava/util/Set;
+	public final fun getReservedNodeTypes ()Ljava/util/Set;
+}
+
+public final class graphify/schema/NodeType : java/lang/Enum {
+	public static final field DIRECTORY Lgraphify/schema/NodeType;
+	public static final field FILE Lgraphify/schema/NodeType;
+	public static final field PROJECT Lgraphify/schema/NodeType;
+	public static final field SECTION Lgraphify/schema/NodeType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWire ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lgraphify/schema/NodeType;
+	public static fun values ()[Lgraphify/schema/NodeType;
+}
+

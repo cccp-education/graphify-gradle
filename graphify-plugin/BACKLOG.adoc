@@ -2,6 +2,14 @@
 :toc:
 
 
+== ✅ CNV-21-4 — Adoption convention gelée `education.cccp.build.quality` (TERMINÉ S-045, 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Périmètre : `graphify-plugin` — `id("education.cccp.build.quality")` (conventions `0.0.57`), explicit API strict sur `src/main/kotlin` (15 fichiers `graphify.*`, 73 déclarations), warnings-as-errors sur `main`/`test`/`functionalTest`, `api/graphify-plugin.api` (`updateKotlinAbi`), `gradle.lockfile` + `settings-gradle.lockfile`, garde `GraphifyPluginPublicationTest` préservée.
+* Priorité : P1 (vague 2 CNV-21-4, après le pilote bureau-gradle session 009).
+* Patron : bureau-gradle session 009, document-gradle session 347.
+* ✅ TERMINÉ (S-045) — convention appliquée, explicit API corrigé (73 déclarations, 15 fichiers), 0 warning, `api/graphify-plugin.api` + lockfiles commités ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; surface consommateur non modifiée ; rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.
+
 == ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ S-044, 2026-12-29)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.

@@ -1,5 +1,6 @@
 = INDEX — Graphify Gradle
-_Derniere mise a jour_ : 2026-12-29 — Session 044 — **CNV-21-5 TERMINÉ** : settings plugin `education.cccp.build.workspace` `0.0.57`, catalogue/BOM `0.0.268`, plugins `education.cccp.build.*` sans version, garde `GraphifyPluginPublicationTest` alignée ; compiles + ktlint + validatePlugins VERTS ; surface consommateur non modifiée. Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`._
+_Derniere mise a jour_ : 2026-12-29 — Session 045 — **CNV-21-4 TERMINÉ** : convention gelée `education.cccp.build.quality` (0.0.57) adoptée — explicit API strict (15 fichiers `graphify.*`, 73 déclarations), ABI `api/graphify-plugin.api`, `gradle.lockfile` + `settings-gradle.lockfile` ; compiles + ktlint + validatePlugins + checkKotlinAbi VERTS ; surface consommateur non modifiée. Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`._
+_Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 044 — **CNV-21-5 TERMINÉ** : settings plugin `education.cccp.build.workspace` `0.0.57`, catalogue/BOM `0.0.268`, plugins `education.cccp.build.*` sans version, garde `GraphifyPluginPublicationTest` alignée ; compiles + ktlint + validatePlugins VERTS ; surface consommateur non modifiée. Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`._
 _Derniere mise a jour (anterieure)_ : 2026-12-19 — Session 043 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/043-catalog-0.0.251.adoc`._
 
 :toc:
@@ -16,10 +17,11 @@ _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 
 _Création gouvernance_ : 2026-05-11 (Session A2 — Unification multi-projet)
 _Derniere mise a jour (antérieure)_ : 2026-10-11 (session 030 — re-pin catalog ws `0.0.46 → 0.0.78`) · 2026-09-17 (session 029 — **EPIC D5-RACE TERMINÉ 3/3**)
+_Session terminee_ : 045 — CNV-21-4 (convention gelée `education.cccp.build.quality`, explicit API, ABI, locking)
 _Session terminee_ : 044 — CNV-21-5 (settings plugin `build.workspace` 0.0.57, conventions `0.0.57`, catalogue `0.0.268`)
 _Session terminee_ : 034 — GBL-013 vague 2 (CI sur l'image de runtime, run `43501398358`)
 _Session terminee_ : 033 — CNV-17 (catalogue JitPack `0.0.136`, shim `0.0.17`, garde alignée)
-_Session en cours_ : 045 — veille (aucun EPIC/US ouvert)
+_Session en cours_ : 046 — veille (aucun EPIC/US ouvert)
 
 '''
 == RÈGLES ABSOLUES (résumé)
