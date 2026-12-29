@@ -48,8 +48,11 @@ BUILD SUCCESSFUL (18 tâches, 0 échec)
 
 == CI
 
-CI manuelle en attente (workflow `workflow_dispatch` `.github/workflows/test.yml`,
-input `note`).
+Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note` seul)
+déclenché le 2026-12-29 :
+`gh workflow run test.yml --repo cccp-education/graphify-gradle -f note="CNV-21-4 quality convention adoption validation"`.
+Run **`52468863102`** sur `77128fe` (branche `main`) : ✅ **success**
+(job `Build & Test` 2m1s, step `Build, test and verify` = `ci/run.sh test` OK).
 
 == Blocages
 

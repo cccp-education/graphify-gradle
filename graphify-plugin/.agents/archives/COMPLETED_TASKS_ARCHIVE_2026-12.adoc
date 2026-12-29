@@ -37,4 +37,5 @@
   (`compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
   `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`) ; surface consommateur
   non modifiée ; aucune publication.
+* CI manuelle `test.yml` verte run `52468863102` (commit `77128fe`).
 * Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.
