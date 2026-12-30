@@ -1,4 +1,6 @@
 
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     `java-library`
     alias(libs.plugins.publish)
@@ -15,7 +17,17 @@ version =
     ws.versions.graphify.plugin
         .get()
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     // Issue #5 (rollout) — a Gradle plugin/library must not force a Kotlin line
     // onto the consumer's buildscript classpath. `implementation` published
     // `kotlin-stdlib-jdk8:2.5.0`, which collided with the Kotlin embedded in

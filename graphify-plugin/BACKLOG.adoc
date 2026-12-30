@@ -63,3 +63,9 @@
 * Périmètre : `graphify-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
 * ✅ TERMINÉ (S-044) — settings plugin + `workspaceConventions`, plugins conventions sans version, garde alignée ; compiles + ktlint + validatePlugins VERTS ; surface consommateur non modifiée ; rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.
+
+== PINS-BOM-5 (S-048, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

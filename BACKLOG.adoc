@@ -169,3 +169,9 @@ Au reset Central, basculer le coordinate vers `education.cccp:catalog-contracts:
 
 * `VersionCatalogToml` → contrat N0 MEMPHIS (voir ci-dessus, module livré).
 * `schemaVersion` DIFFÉRÉ pour `graph-content.json` : **soldé** par GF-SCHEMA-5-bis (S-031).
+
+== PINS-BOM-5 (S-048, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

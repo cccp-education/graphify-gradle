@@ -1,4 +1,10 @@
-= PROMPT_REPRISE — graphify-plugin
+/home/cheroliv/workspace/foundry/public/graphify-gradle/graphify-plugin/PROMPT_REPRISE.adoc
+
+== Session 048 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
+* Rapport `.agents/sessions/048-pins-bom-5-rollout.adoc`.
 :session: 047
 :date: 2026-12-30
 :etat: ✅ S-047 — CNV-25 vague B TERMINÉE : rollout nmcp centralisé (settings plugin `0.0.61`, nmcpSettings local retiré, lockfile réaligné `workspace-bom 0.0.278`) ; gates locales + garde `verifyCentralPortalCentralized` VERTS ; aucune publication.

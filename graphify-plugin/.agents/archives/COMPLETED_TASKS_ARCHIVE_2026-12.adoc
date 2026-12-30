@@ -69,3 +69,9 @@
   non modifiée ; aucune publication.
 * CI manuelle `test.yml` verte run `52468863102` (commit `77128fe`).
 * Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.
+
+
+== Session 048 (2026-12-30) — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
