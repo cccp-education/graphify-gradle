@@ -16,8 +16,8 @@
 * Gates locales VERTS (`compileKotlin compileTestKotlin
   compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`) ;
   aucun test local, aucune publication, aucun bump (reste `0.0.5`).
+* CI manuelle `test.yml` run **`52704825488`** **success** (commit `0d7d749`).
 * Rapport `.agents/sessions/046-cleanup-publication-sonatype.adoc`.
-* Arbre laissé modifié (aucun commit, aucun push).
 
 == Reliquats / suite
 
