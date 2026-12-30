@@ -79,9 +79,3 @@ publishingConventions {
     pomName = "Graphify Gradle Plugin"
     pomDescription = "Gradle plugin for knowledge graph extraction across a workspace."
 }
-
-publishing {
-    repositories {
-        mavenCentral()
-    }
-}

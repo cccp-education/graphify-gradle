@@ -1,0 +1,66 @@
+= Session 046 — Cleanup publication Sonatype (source ciblé, sans release)
+
+:session: 046
+:date: 2026-12-30
+:statut: ✅ TERMINÉ — build-only, aucun test modifié, aucun bump, aucune publication
+:epic: EPIC transverse « refactor pins BOM + adhérences Sonatype » — lot nettoyage publication (pilote)
+
+== Mission
+
+Cleanup SOURCE ciblé pour le borough `graphify-gradle` (lot nettoyage publication,
+pilote de l'EPIC transverse « refactor pins BOM + adhérences Sonatype ») :
+
+. Supprimer le bloc local redondant `publishing { repositories { mavenCentral() } }`
+  de `graphify-plugin/build.gradle.kts` (la publication Central passe par nmcp ;
+  ce bloc de publication directe est une adhérence Sonatype redondante).
+. Supprimer le fichier legacy racine `jitpack.yml` (politique pilote 2026-11-30 :
+  JitPack abandonné ; « plus de jitpack.yml »), via `git rm`.
+. NE PAS toucher à la logique de canal `-Pchannel` ni au bloc
+  `nmcpSettings { centralPortal { ... } }` (centralisation nmcp pas encore livrée).
+
+== Livré
+
+* `graphify-plugin/build.gradle.kts` : suppression du bloc
+  `publishing { repositories { mavenCentral() } }` (lignes 83-87). Aucun autre
+  changement ; `publishingConventions { ... }` et la logique de canal sont
+  conservés.
+* `jitpack.yml` (racine `graphify-gradle/`) supprimé via `git rm jitpack.yml`
+  (tracké, `git ls-files -- jitpack.yml` vérifié avant suppression).
+* Vérification : aucun autre bloc `publishing { repositories ... }` local ne
+  subsiste dans les `*.kts` du dépôt (`grep` = 0).
+* Logique de canal `-Pchannel` conservée (déléguée au settings plugin
+  `education.cccp.build.workspace` `0.0.57` / `workspaceConventions`).
+
+== Reliquats (assumés)
+
+* `graphify-plugin/settings.gradle.kts` : bloc `nmcpSettings { centralPortal { ... } }`
+  CONSERVÉ dans cette session — la centralisation `nmcp` dans la convention
+  settings n'est pas encore livrée/publiée. À retirer après release conventions
+  (vague suivante de l'EPIC transverse).
+* Autres dépôts de l'EPIC transverse : hors périmètre (seul `graphify-gradle`
+  touché).
+
+== Preuves locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain
+BUILD SUCCESSFUL in 23s
+18 actionable tasks: 2 executed, 16 up-to-date
+----
+
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* Aucun fichier de test modifié ; `TEST_COVERAGE_ANALYSIS.adoc` non touché.
+* `surface consommateur modifiée ? **non**` (build/publication hygiene, aucune API ;
+  version `0.0.5` inchangée).
+
+== Fichiers
+
+* Modifié : `graphify-plugin/build.gradle.kts`.
+* Supprimé : `jitpack.yml` (racine).
+* Gouvernance : `.agents/sessions/046-cleanup-publication-sonatype.adoc`,
+  `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`, `BACKLOG.adoc`.
+
+== Blocages
+
+Aucun. Aucun commit, aucun push (arbre laissé modifié).

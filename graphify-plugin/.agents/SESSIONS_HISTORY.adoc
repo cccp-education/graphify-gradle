@@ -1,5 +1,15 @@
 = Sessions History — Graphify Gradle
 
+== Session 046 — 2026-12-30
+
+Titre:: Cleanup publication Sonatype (lot pilote EPIC transverse « refactor pins BOM + adhérences Sonatype »)
+Suppression du bloc local redondant `publishing { repositories { mavenCentral() } }` dans `graphify-plugin/build.gradle.kts` et du fichier legacy racine `jitpack.yml` (`git rm`, JitPack abandonné) ; logique de canal `-Pchannel` conservée ; `nmcpSettings` conservé (reliquat après release conventions) ; gates locales VERTS ; surface consommateur non modifiée (0.0.5) ; aucun commit/push.
+
+|===
+| # | Date | Type | Sujet | Score
+| 046 | 2026-12-30 | build/publication | **Cleanup publication Sonatype (lot pilote EPIC transverse) TERMINÉ** — `graphify-plugin/build.gradle.kts` : bloc `publishing { repositories { mavenCentral() } }` retiré (adhérence Sonatype redondante, Central via nmcp) ; racine : `jitpack.yml` supprimé via `git rm` (tracké vérifié, « plus de jitpack.yml ») ; aucun autre bloc `publishing { repositories }` local (`grep` = 0) ; logique `-Pchannel` et `workspaceConventions` intactes ; `nmcpSettings { centralPortal { ... } }` CONSERVÉ (reliquat à retirer après release conventions) ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS (BUILD SUCCESSFUL in 23s) ; aucun test modifié, aucune publication, aucun tag, aucun bump (reste `0.0.5`), aucun commit/push (arbre laissé modifié). Rapport `.agents/sessions/046-cleanup-publication-sonatype.adoc`. | 10/10
+|===
+
 == Session 045 — 2026-12-29
 
 Titre:: CNV-21-4 — adoption de la convention gelée `education.cccp.build.quality`

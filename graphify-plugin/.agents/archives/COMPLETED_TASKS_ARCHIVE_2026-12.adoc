@@ -28,6 +28,20 @@
   surface consommateur non modifiée ; aucune publication.
 * Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.
 
+== Session 046 — 2026-12-30 — Cleanup publication Sonatype (lot pilote EPIC transverse)
+* Cleanup SOURCE ciblé : bloc local `publishing { repositories { mavenCentral() } }`
+  supprimé de `graphify-plugin/build.gradle.kts` ; `jitpack.yml` racine supprimé
+  via `git rm` (JitPack abandonné, politique pilote 2026-11-30).
+* Logique de canal `-Pchannel` conservée ; `nmcpSettings { centralPortal }`
+  conservé (reliquat après release conventions — centralisation nmcp pas encore
+  livrée).
+* Gates locales VERTS (`compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`) ; aucun test modifié ; surface consommateur non modifiée
+  (version `0.0.5` inchangée) ; aucune release, aucun bump, aucun tag, aucune
+  publication, aucun commit/push.
+* Rapport `.agents/sessions/046-cleanup-publication-sonatype.adoc`.
+
 == Session 045 — 2026-12-29 — CNV-21-4 convention `quality`
 
 * CNV-21-4 TERMINÉ : `education.cccp.build.quality` (0.0.57) appliquée
