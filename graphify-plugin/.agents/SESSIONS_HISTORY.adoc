@@ -1,5 +1,15 @@
 = Sessions History — Graphify Gradle
 
+== Session 047 — 2026-12-30
+
+Titre:: Rollout nmcp centralisé (vague B, CNV-25)
+Settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `com.gradleup.nmcp.settings` 1.5.0 local, `globalProps` et `nmcpSettings { centralPortal }` retirés du settings (centralisation dans la convention settings) ; `workspaceConventions` et logique canal/JitPack conservés ; `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278`) ; gates locales + garde `verifyCentralPortalCentralized` VERTS ; surface consommateur non modifiée (`0.0.5`) ; aucun commit/push.
+
+|===
+| # | Date | Type | Sujet | Score
+| 047 | 2026-12-30 | build/publication | **Rollout nmcp centralisé (vague B, CNV-25) TERMINÉ** — `graphify-plugin/settings.gradle.kts` : `education.cccp.build.workspace` `0.0.57 → 0.0.61` (applique `com.gradleup.nmcp.settings` + `nmcpSettings.centralPortal` depuis la convention settings) ; déclaration locale `com.gradleup.nmcp.settings` 1.5.0 retirée ; `val globalProps` et bloc `nmcpSettings { centralPortal { ... } }` retirés ; `workspaceConventions` (`catalogVersion = "0.0.268"`, `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`, `projectName = "graphify-plugin"`) et logique canal/JitPack conservés ; grep `nmcpSettings|globalProps|com.gradleup.nmcp.settings|ossrhUsername|ossrhPassword` = 0 ; `gradle.lockfile` réaligné (`dependencies --write-locks` : `workspace-bom 0.0.127 → 0.0.278`, jackson 2.22.4 en test/functional, assertj 3.27.7, byte-buddy 1.18.3) ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS (BUILD SUCCESSFUL in 2m 45s) ; garde `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true` VERTE (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) ; aucun test local, aucune publication, aucun tag, aucun bump (reste `0.0.5`), aucun commit/push (arbre laissé modifié). Rapport `.agents/sessions/047-nmcp-centralized-rollout.adoc`. | 10/10
+|===
+
 == Session 046 — 2026-12-30
 
 Titre:: Cleanup publication Sonatype (lot pilote EPIC transverse « refactor pins BOM + adhérences Sonatype »)

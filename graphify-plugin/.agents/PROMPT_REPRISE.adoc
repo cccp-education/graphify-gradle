@@ -1,24 +1,19 @@
 = PROMPT_REPRISE — graphify-plugin
-:session: 046
-:date: 2026-12-29
-:etat: ✅ S-045 — CNV-21-4 TERMINÉ : convention gelée `education.cccp.build.quality` adoptée (explicit API, ABI, locking) ; compiles + ktlint + validatePlugins + checkKotlinAbi VERTS ; aucune publication.
-:epic_actif: aucun (maintenance / rollout transverse CNV-21)
+:session: 047
+:date: 2026-12-30
+:etat: ✅ S-047 — CNV-25 vague B TERMINÉE : rollout nmcp centralisé (settings plugin `0.0.61`, nmcpSettings local retiré, lockfile réaligné `workspace-bom 0.0.278`) ; gates locales + garde `verifyCentralPortalCentralized` VERTS ; aucune publication.
+:epic_actif: aucun (maintenance / rollout transverse CNV-25)
 :epic_suivant: rien de bloquant ; release au train seulement.
 
-== Session 045 — CNV-21-4 : convention `quality` (2026-12-29)
+== Session 047 — CNV-25 vague B : nmcp centralisé (2026-12-30)
 
-* `build.gradle.kts` : `id("education.cccp.build.quality")` ajouté
-  (`allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
-  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
-* Explicit API strict sur les 15 fichiers `src/main/kotlin/graphify.*`
-  (73 déclarations rendues explicites, comportement identique) ; 0 warning.
-* `api/graphify-plugin.api` (`updateKotlinAbi`) + `gradle.lockfile` +
-  `settings-gradle.lockfile` (`dependencies --write-locks`) commités.
-* Garde `GraphifyPluginPublicationTest` intacte (versions injectées préservées).
-* Gates locales (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
-  ktlintCheck validatePlugins checkKotlinAbi`) VERTS ; aucun test local.
-* CI manuelle `test.yml` verte — run `52468863102` (commit `77128fe`, 2m1s).
-* Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.
+* `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.57 → 0.0.61`,
+  `com.gradleup.nmcp.settings` local + `globalProps` + `nmcpSettings { centralPortal }`
+  retirés ; `workspaceConventions` et logique canal/JitPack conservés.
+* `gradle.lockfile` réaligné (`dependencies --write-locks`) :
+  `workspace-bom 0.0.127 → 0.0.278`.
+* Gates locales VERTS + `verifyCentralPortalCentralized` (`CENTRAL PORTAL CENTRALIZATION OK`).
+* Rapport `.agents/sessions/047-nmcp-centralized-rollout.adoc`.
 
 == Rappels
 
@@ -27,13 +22,11 @@
 
 == Sessions antérieures
 
+* S-046 — cleanup publication Sonatype (bloc `mavenCentral()` local et `jitpack.yml` retirés).
+* S-045 — CNV-21-4 : convention gelée `education.cccp.build.quality`.
 * S-044 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace`.
 * S-043 — re-pin catalogue/BOM 0.0.251 (`help` VERT, aucune publication).
-* S-041 — frontière `kotlin-stdlib` : `compileOnly`, garde
-  `PublishedKotlinStdBoundaryTest`.
-* S-039 — `ScanWorkspaceTask` compatible Configuration Cache (`ObjectMapper`
-  créé dans l'action).
-* S-037 — canal dual Maven Central + Gradle Plugin Portal (JitPack désactivé,
-  défaut `central`), publication graphify-plugin 0.0.5.
-* S-029 — EPIC D5-RACE : version publiée injectée par Gradle, objets purs
-  `graphify.catalog.*`, BDD `publication_hygiene.feature`.
+* S-041 — frontière `kotlin-stdlib` : `compileOnly`, garde `PublishedKotlinStdBoundaryTest`.
+* S-039 — `ScanWorkspaceTask` compatible Configuration Cache (`ObjectMapper` créé dans l'action).
+* S-037 — canal dual Maven Central + Gradle Plugin Portal (JitPack désactivé, défaut `central`), publication graphify-plugin 0.0.5.
+* S-029 — EPIC D5-RACE : version publiée injectée par Gradle, objets purs `graphify.catalog.*`, BDD `publication_hygiene.feature`.

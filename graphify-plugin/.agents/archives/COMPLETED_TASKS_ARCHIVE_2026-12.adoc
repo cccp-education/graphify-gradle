@@ -28,6 +28,22 @@
   surface consommateur non modifiée ; aucune publication.
 * Rapport `.agents/sessions/044-cnv-21-5-conventions-0.0.57-settings-plugin.adoc`.
 
+== Session 047 — 2026-12-30 — Rollout nmcp centralisé (vague B, CNV-25)
+
+* Settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `com.gradleup.nmcp.settings` local, `globalProps` et
+  `nmcpSettings { centralPortal }` retirés (centralisation convention settings).
+* `workspaceConventions` (catalogue `0.0.268`, JitPack `0.0.136`/`0.0.19`) et
+  logique canal/JitPack conservés ; grep nmcp/globalProps/ossrh = 0.
+* `gradle.lockfile` réaligné : `workspace-bom 0.0.127 → 0.0.278`.
+* Gates locales VERTS (`compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`) ; garde `verifyCentralPortalCentralized` VERTE
+  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Surface consommateur non modifiée (version `0.0.5` inchangée) ; aucun test
+  local, aucune publication, aucun tag, aucun bump, aucun commit/push.
+* Rapport `.agents/sessions/047-nmcp-centralized-rollout.adoc`.
+
 == Session 046 — 2026-12-30 — Cleanup publication Sonatype (lot pilote EPIC transverse)
 * Cleanup SOURCE ciblé : bloc local `publishing { repositories { mavenCentral() } }`
   supprimé de `graphify-plugin/build.gradle.kts` ; `jitpack.yml` racine supprimé

@@ -2,7 +2,31 @@
 :toc:
 
 
-== ✅ EPIC transverse « refactor pins BOM + adhérences Sonatype » — lot nettoyage publication (graphify ✅ pilote, nmcp différé)
+== ✅ CNV-25 — Rollout Central Portal/nmcp centralisé, vague B (TERMINÉ S-047, 2026-12-30)
+
+* Cadre : CNV-25, vague B après pilote `dashboard-flow` validé ;
+  `conventions-plugin 0.0.61` (Central + Portal, tag `v0.0.61`) applique
+  `com.gradleup.nmcp.settings` et configure `nmcpSettings.centralPortal` depuis
+  la convention settings `education.cccp.build.workspace`.
+* Périmètre `graphify-plugin` : `settings.gradle.kts` — settings plugin
+  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `com.gradleup.nmcp.settings`
+  local, `globalProps` et `nmcpSettings { centralPortal }` retirés ;
+  `workspaceConventions` et logique canal/JitPack conservés ; `gradle.lockfile`
+  réaligné (`workspace-bom 0.0.127 → 0.0.278`).
+* Priorité : P1 (vague B CNV-25).
+* ✅ TERMINÉ (S-047) — grep `nmcpSettings|globalProps|com.gradleup.nmcp.settings|ossrhUsername|ossrhPassword`
+  = 0 ; gates locales VERTS (`compileKotlin compileTestKotlin
+  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`) ;
+  garde `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true`
+  VERTE (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) ;
+  surface consommateur non modifiée (version `0.0.5` inchangée) ; aucun test
+  local, aucune publication, aucun bump ; rapport
+  `.agents/sessions/047-nmcp-centralized-rollout.adoc`.
+* ℹ️ RELIQUATS — `nmcpSettings` local retiré (le bloc différé S-046 est soldé) ;
+  reliquats hors borough : autres dépôts de la vague B CNV-25 (ne pas toucher
+  depuis graphify).
+
+== ✅ EPIC transverse « refactor pins BOM + adhérences Sonatype » — lot nettoyage publication (graphify ✅ pilote, nmcp ✅ soldé S-047)
 
 * Cadre : EPIC transverse, lot nettoyage publication (pilote `graphify-gradle`).
 * Périmètre graphify : suppression du bloc local redondant
@@ -17,10 +41,11 @@
   validatePlugins checkKotlinAbi` VERTS ; surface consommateur non modifiée
   (version `0.0.5` inchangée) ; rapport
   `.agents/sessions/046-cleanup-publication-sonatype.adoc`.
-* 🟡 DIFFÉRÉ (vague suivante) — `nmcpSettings { centralPortal { ... } }` conservé
-  dans `graphify-plugin/settings.gradle.kts` : à retirer après release
-  conventions (centralisation nmcp dans la convention settings pas encore
-  livrée/publiée).
+* ✅ SOLDÉ (S-047, CNV-25 vague B) — `nmcpSettings { centralPortal { ... } }`
+  retiré de `graphify-plugin/settings.gradle.kts` ; settings plugin
+  `education.cccp.build.workspace` `0.0.61` porte la centralisation nmcp ;
+  garde `verifyCentralPortalCentralized` VERTE ; lockfile réaligné
+  (`workspace-bom 0.0.278`).
 * 🟡 DIFFÉRÉ (hors borough) — autres dépôts de l'EPIC transverse « pins BOM +
   adhérences Sonatype ».
 

@@ -1,35 +1,43 @@
-= PROMPT_REPRISE — Graphify Gradle — Session 046 TERMINÉE → 047
-:session: 046
+= PROMPT_REPRISE — Graphify Gradle — Session 047 TERMINÉE → 048
+:session: 047
 :date: 2026-12-30
-:etat: ✅ Cleanup publication Sonatype (lot pilote EPIC transverse) TERMINÉ ; aucun EPIC ouvert.
+:etat: ✅ Rollout nmcp centralisé (vague B CNV-25) TERMINÉ ; aucun EPIC ouvert.
+:surface_consommateur: non (version 0.0.5 inchangée)
 
-== Session 046 — Cleanup publication Sonatype (source ciblé, sans release)
+== Session 047 — Rollout nmcp centralisé (vague B, CNV-25)
 
-* `graphify-plugin/build.gradle.kts` : bloc local
-  `publishing { repositories { mavenCentral() } }` supprimé (adhérence
-  Sonatype redondante ; Central via nmcp).
-* Racine : `jitpack.yml` supprimé via `git rm` (JitPack abandonné, politique
-  pilote 2026-11-30).
-* Logique de canal `-Pchannel` conservée (settings plugin `build.workspace`).
-* `nmcpSettings { centralPortal { ... } }` CONSERVÉ (reliquat à retirer après
-  release conventions — centralisation nmcp pas encore livrée).
-* Gates locales VERTS (`compileKotlin compileTestKotlin
-  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`) ;
-  aucun test local, aucune publication, aucun bump (reste `0.0.5`).
-* CI manuelle `test.yml` run **`52704825488`** **success** (commit `0d7d749`).
-* Rapport `.agents/sessions/046-cleanup-publication-sonatype.adoc`.
+* `graphify-plugin/settings.gradle.kts` :
+  * `id("education.cccp.build.workspace") version "0.0.57"` → `"0.0.61"` ;
+  * `id("com.gradleup.nmcp.settings").version("1.5.0")` local retiré ;
+  * `val globalProps = ...` et bloc `nmcpSettings { centralPortal { ... } }`
+    retirés (centralisation dans la convention settings `education.cccp.build.workspace`) ;
+  * `workspaceConventions { ... }` conservé (`catalogVersion = "0.0.268"`,
+    JitPack 0.0.136 / 0.0.19, `projectName = "graphify-plugin"`) ;
+  * logique canal/JitPack conservée.
+* `graphify-plugin/gradle.lockfile` réaligné via
+  `./gradlew dependencies --write-locks` : `workspace-bom 0.0.127 → 0.0.278`
+  (via conventions 0.0.61) + alignements transitifs.
+* Grep settings : `nmcpSettings|globalProps|com.gradleup.nmcp.settings|ossrhUsername|ossrhPassword`
+  = 0 match.
+* Gates locales VERTS (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
+  ktlintCheck validatePlugins checkKotlinAbi`) ; garde
+  `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true`
+  VERTS (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Aucun test local, aucune publication, aucun tag, aucun bump (reste `0.0.5`),
+  aucun commit/push (arbre laissé modifié).
+* Rapport `.agents/sessions/047-nmcp-centralized-rollout.adoc`.
 
 == Reliquats / suite
 
-* Retirer `nmcpSettings` de `settings.gradle.kts` après release conventions
-  (centralisation nmcp — vague suivante de l'EPIC transverse).
-* Autres dépôts de l'EPIC transverse « pins BOM + adhérences Sonatype »
-  (hors périmètre de ce borough).
+* CI manuelle non déclenchée dans cette session (aucun push) ; la vague B
+  poursuit sur les autres dépôts (hors périmètre de ce borough).
+* Aucun EPIC/US ouvert côté graphify.
 
 == Rappels
 
 * **Local = Build, Tests = CI** : compiler/builder uniquement ; jamais
-  `test`/`check` local.
+  `test`/`check`/`functionalTest`/`cucumberTest`/`build` local.
 * Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
 * Commit/push autorisés ; indexer explicitement les fichiers de sa session.
-* Surface consommateur modifiée ? **non** (version `0.0.5` inchangée).
+* Surface consommateur modifiée ? **non** (settings/build hygiene, version
+  `0.0.5` inchangée).

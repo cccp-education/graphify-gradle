@@ -1,0 +1,74 @@
+= Session 047 — Rollout nmcp centralisé (vague B, CNV-25)
+
+:session: 047
+:date: 2026-12-30
+:statut: ✅ TERMINÉ — build-only, aucun test modifié, aucun bump, aucune publication
+:epic: CNV-25 — rollout Central Portal/nmcp centralisé (vague B, après pilote dashboard-flow)
+
+== Mission
+
+Passer `graphify-plugin/settings.gradle.kts` à la centralisation nmcp
+(`conventions-plugin 0.0.61`), sans commit/push/tag/publication, sans test local :
+
+. `id("education.cccp.build.workspace") version "0.0.57"` → `"0.0.61"`.
+. Retirer la déclaration locale `id("com.gradleup.nmcp.settings").version("1.5.0")`.
+. Retirer le bloc `val globalProps = ...` et le bloc `nmcpSettings { centralPortal { ... } }`.
+. Conserver `workspaceConventions { ... }` (`catalogVersion` inchangé `0.0.268`,
+   `jitpackCatalogVersion` `0.0.136`, `jitpackConventionsVersion` `0.0.19`,
+   `projectName` `graphify-plugin`) et la logique canal/JitPack.
+
+== Livré
+
+* `graphify-plugin/settings.gradle.kts` :
+  * settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61`
+    (applique `com.gradleup.nmcp.settings` et configure `nmcpSettings.centralPortal`
+    depuis la convention settings) ;
+  * `com.gradleup.nmcp.settings` 1.5.0 local retiré ;
+  * `globalProps` et bloc `nmcpSettings { centralPortal { ... } }` retirés ;
+  * `workspaceConventions` et logique canal/JitPack conservés.
+* `graphify-plugin/gradle.lockfile` réaligné (`dependencies --write-locks`) :
+  `workspace-bom` `0.0.127 → 0.0.278` (via conventions 0.0.61) et alignements
+  associés (jackson 2.22.4 sur test/functional, assertj 3.27.7, byte-buddy 1.18.3).
+* Grep de contrôle sur le settings : `nmcpSettings|globalProps|com\.gradleup\.nmcp\.settings|ossrhUsername|ossrhPassword`
+  → **0 match**.
+
+== Preuves locales (Local = Build, aucun test local)
+
+Gates (premier run après bump : échec attendu de résolution du lockfile
+`workspace-bom:0.0.278` strictement verrouillé 0.0.127 → `dependencies --write-locks`
+puis run vert) :
+
+----
+./gradlew dependencies --write-locks --no-daemon --console=plain
+BUILD SUCCESSFUL in 37s
+1 actionable task: 1 executed
+
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain
+BUILD SUCCESSFUL in 2m 45s
+18 actionable tasks: 15 executed, 3 up-to-date
+
+./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain
+> Task :verifyCentralPortalCentralized
+CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed
+BUILD SUCCESSFUL in 53s
+1 actionable task: 1 executed
+----
+
+* Aucun `test`/`check`/`functionalTest`/`cucumberTest`/`build` local, aucune
+  publication, aucun tag, aucun bump (version `0.0.5` inchangée).
+* Aucun fichier de test modifié ; `TEST_COVERAGE_ANALYSIS.adoc` non touché.
+* `surface consommateur modifiée ? **non**` (settings/build hygiene ; version
+  `0.0.5` inchangée).
+* Aucun autre dépôt touché (seul `graphify-gradle`).
+
+== Fichiers
+
+* Modifié : `graphify-plugin/settings.gradle.kts`.
+* Modifié (réalignement lockfile) : `graphify-plugin/gradle.lockfile`.
+* Gouvernance : `.agents/sessions/047-nmcp-centralized-rollout.adoc`,
+  `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`, `BACKLOG.adoc`.
+
+== Blocages
+
+Aucun. Aucun commit, aucun push (arbre laissé modifié).
