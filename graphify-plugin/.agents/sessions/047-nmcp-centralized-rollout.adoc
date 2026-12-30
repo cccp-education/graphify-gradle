@@ -71,4 +71,5 @@ BUILD SUCCESSFUL in 53s
 
 == Blocages
 
-Aucun. Aucun commit, aucun push (arbre laissé modifié).
+Aucun. CI manuelle `test.yml` run **`52759200476`** **success** (commit
+`61fdab5`, job `Build & Test` VERT).
