@@ -69,3 +69,8 @@
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 049 — 2026-12-31)
+
+* `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `test.yml` SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* **CI `52877706837` verte** ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/049-cnv-hyg-3-source-rollout.adoc`.
