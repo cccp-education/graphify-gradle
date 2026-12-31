@@ -1,0 +1,27 @@
+= Session 050 — Rollout catalogue workspace `0.0.281` + settings plugin `0.0.62`
+
+:date: 2026-12-31
+:statut: ✅ TERMINÉ
+
+== Fait
+
+* Re-pin du catalogue workspace `0.0.281` et du settings plugin
+  `education.cccp.build.workspace` `0.0.62` (commit `1f09dfb`).
+* Locks rafraîchis : `graphify-plugin/gradle.lockfile` (`workspace-bom`
+  `0.279 → 0.281`), `graphify-plugin/settings-gradle.lockfile` aligné.
+* `CHANGELOG.md` mis à jour (entrée rollout).
+* Gardes statiques VERTES : `verifyWorkspaceBomPin` (attendu `0.281`),
+  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
+* Compiles VERTS : `compileKotlin`, `compileTestKotlin`.
+* CI re-dispatchée verte (voir `conventions-gradle/.agents/sessions/147-rollout-ci-results-bakery-e2e-fix.adoc`).
+
+== Portée
+
+* Aucun bump de version plugin (`0.0.5` inchangée), aucune publication, aucun tag.
+* Aucun changement de logique métier : settings/locks/changelog uniquement.
+* Surface consommateur : non modifiée.
+* Zéro secret, zéro Python, aucun test local (Local = Build, Tests = CI).
+
+== Rapport
+
+`graphify-plugin/.agents/sessions/050-rollout-bom-0.0.281.adoc`

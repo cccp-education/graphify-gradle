@@ -80,3 +80,8 @@
 
 * `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `test.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
 * Gates locales VERTES (`ACTIONS PIN OK: 2 file(s), 5 uses scanned, 0 warning(s)`) ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/049-cnv-hyg-3-source-rollout.adoc`.
+
+== Session 050 (2026-12-31) — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+
+* Re-pin `education.cccp.build.workspace` `0.0.62` + catalogue `0.0.281` (commit `1f09dfb`) ; locks rafraîchis (`workspace-bom 0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (attendu `0.281`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI re-dispatchée verte ; aucun bump/publication/tag ; surface consommateur **non**. Rapport `.agents/sessions/050-rollout-bom-0.0.281.adoc`.

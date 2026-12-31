@@ -1,45 +1,32 @@
-/home/cheroliv/workspace/foundry/public/graphify-gradle/graphify-plugin/PROMPT_REPRISE.adoc
+= Prompt de Reprise — Graphify Gradle — Session 050 TERMINÉE → 051
+:session: 050
+:date: 2026-12-31
+:etat: ✅ S-050 — rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
+:epic_actif: aucun
+:surface_consommateur: non (version `0.0.5` inchangée)
 
-== Session 049 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
+== État (sortie de session)
 
-* `graphify-plugin/settings.gradle.kts` : `includeBuild` conditionnel ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant.
-* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; `test.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
-* Gates locales `--offline` VERTES (`ACTIONS PIN OK: 2 file(s), 5 uses scanned, 0 warning(s)`, `CHANGELOG OK`, `EVALS OK`). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
-* Rapport `.agents/sessions/049-cnv-hyg-3-source-rollout.adoc`.
+* Settings plugin `education.cccp.build.workspace` `0.0.62` ;
+  `workspaceConventions.catalogVersion = "0.0.281"`.
+* Lock `graphify-plugin/gradle.lockfile` rafraîchi (`workspace-bom`
+  `0.279 → 0.281`) ; `graphify-plugin/settings-gradle.lockfile` aligné.
+* Gardes statiques VERTES : `verifyWorkspaceBomPin` (attendu `0.281`),
+  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
+* Compiles VERTS : `compileKotlin`, `compileTestKotlin`.
+* `CHANGELOG.md` mis à jour.
+* CI re-dispatchée verte (voir
+  `conventions-gradle/.agents/sessions/147-rollout-ci-results-bakery-e2e-fix.adoc`).
+* Aucun bump/publication/tag ; aucun changement de logique métier ; surface
+  consommateur non modifiée.
+* Rapport `.agents/sessions/050-rollout-bom-0.0.281.adoc`.
 
-== Session 048 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
+== Prochaine session 051
 
-* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
-* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
-* Rapport `.agents/sessions/048-pins-bom-5-rollout.adoc`.
-:session: 047
-:date: 2026-12-30
-:etat: ✅ S-047 — CNV-25 vague B TERMINÉE : rollout nmcp centralisé (settings plugin `0.0.61`, nmcpSettings local retiré, lockfile réaligné `workspace-bom 0.0.278`) ; gates locales + garde `verifyCentralPortalCentralized` VERTS ; aucune publication.
-:epic_actif: aucun (maintenance / rollout transverse CNV-25)
-:epic_suivant: rien de bloquant ; release au train seulement.
-
-== Session 047 — CNV-25 vague B : nmcp centralisé (2026-12-30)
-
-* `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.57 → 0.0.61`,
-  `com.gradleup.nmcp.settings` local + `globalProps` + `nmcpSettings { centralPortal }`
-  retirés ; `workspaceConventions` et logique canal/JitPack conservés.
-* `gradle.lockfile` réaligné (`dependencies --write-locks`) :
-  `workspace-bom 0.0.127 → 0.0.278`.
-* Gates locales VERTS + `verifyCentralPortalCentralized` (`CENTRAL PORTAL CENTRALIZATION OK`).
-* Rapport `.agents/sessions/047-nmcp-centralized-rollout.adoc`.
+* Veille / maintenance au fil des conventions ; release sur demande pilote.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucune suite lancee en local).
-* Surface consommateur modifiée ? non (version 0.0.5 inchangée).
-
-== Sessions antérieures
-
-* S-046 — cleanup publication Sonatype (bloc `mavenCentral()` local et `jitpack.yml` retirés).
-* S-045 — CNV-21-4 : convention gelée `education.cccp.build.quality`.
-* S-044 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace`.
-* S-043 — re-pin catalogue/BOM 0.0.251 (`help` VERT, aucune publication).
-* S-041 — frontière `kotlin-stdlib` : `compileOnly`, garde `PublishedKotlinStdBoundaryTest`.
-* S-039 — `ScanWorkspaceTask` compatible Configuration Cache (`ObjectMapper` créé dans l'action).
-* S-037 — canal dual Maven Central + Gradle Plugin Portal (JitPack désactivé, défaut `central`), publication graphify-plugin 0.0.5.
-* S-029 — EPIC D5-RACE : version publiée injectée par Gradle, objets purs `graphify.catalog.*`, BDD `publication_hygiene.feature`.
+* Local = Build, Tests = CI (aucun test local).
+* Zéro secret ; zéro Python ; English only code/tests ; gouvernance FR.
+* Commit/push autorisés ; ne jamais republier une version servie.
