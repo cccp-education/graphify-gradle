@@ -42,4 +42,5 @@ reste `0.0.5`), sans publication, sans tag ni train.
 == Bilan
 
 * Aucun bump/publication/tag/train, zéro secret, zéro Python ; surface
-  consommateur **non** ; CI `test.yml` manuel à déclencher après push.
+  consommateur **non** ; CI `test.yml` manuel run **`52877706837`** **success**
+  (commit `390e991`).
