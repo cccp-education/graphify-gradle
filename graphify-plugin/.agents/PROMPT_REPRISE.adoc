@@ -1,5 +1,12 @@
 /home/cheroliv/workspace/foundry/public/graphify-gradle/graphify-plugin/PROMPT_REPRISE.adoc
 
+== Session 049 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
+
+* `graphify-plugin/settings.gradle.kts` : `includeBuild` conditionnel ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant.
+* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; `test.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales `--offline` VERTES (`ACTIONS PIN OK: 2 file(s), 5 uses scanned, 0 warning(s)`, `CHANGELOG OK`, `EVALS OK`). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/049-cnv-hyg-3-source-rollout.adoc`.
+
 == Session 048 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).

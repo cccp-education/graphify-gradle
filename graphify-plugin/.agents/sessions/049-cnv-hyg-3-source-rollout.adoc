@@ -1,0 +1,45 @@
+= Session 049 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (graphify-gradle)
+:date: 2026-12-31
+:session: 049
+:us: CNV-HYG-3 (rollout, vague 3)
+:borough: Grand Central — graphify-gradle (N0)
+
+== Mission
+
+Généraliser le rollout CNV-HYG-3 par substitution source de `conventions-plugin`,
+sans release, sans bump (`conventions-plugin` reste `0.0.61`, `graphify-plugin`
+reste `0.0.5`), sans publication, sans tag ni train.
+
+== Livré
+
+* `graphify-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source
+  `conventions-gradle`.
+* `graphify-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` +
+  `hygieneConventions` (`actionsPinned.rootDir` racine dépôt,
+  `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; fix ktlint préexistant
+  `ws.versions.workspace.bom.get()`.
+* `CHANGELOG.md` racine créé ; action `.github/actions/checkout-conventions-source/action.yml` ;
+  `test.yml` actions SHA-pinned (`checkout`, `setup-gradle`,
+  `verify-gradle-wrapper@040c6a2… # v0.0.61`) + checkout conventions ;
+  `.gitignore` `.deps`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline -q` | ✅ VERT
+| `./gradlew verifyActionsPinned verifyChangelogEntry verifyEvals --offline` | ✅ VERT (`ACTIONS PIN OK: 2 file(s), 5 uses scanned, 0 warning(s)`)
+|===
+
+== Gouvernance
+
+* `.agents/PROMPT_REPRISE.adoc` (S-049), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Rapport `.agents/sessions/049-cnv-hyg-3-source-rollout.adoc`.
+
+== Bilan
+
+* Aucun bump/publication/tag/train, zéro secret, zéro Python ; surface
+  consommateur **non** ; CI `test.yml` manuel à déclencher après push.
