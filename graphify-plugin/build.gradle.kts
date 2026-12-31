@@ -100,6 +100,13 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    // CNV-20.7 — published-pin guard from conventions; the expected version is
+    // injected from the published workspace catalogue.
+    publishedPinArtifact = "graphify-plugin"
+    publishedPinExpectedVersion =
+        ws.versions.graphify.plugin
+            .get()
+    publishedPinPluginId = "education.cccp.graphify"
     // Sonatype 130791 — the POM url/scm must point to the exact public
     // repository, never to the organization root (classified "unreachable_repo").
     website = "https://github.com/cccp-education/graphify-gradle"
