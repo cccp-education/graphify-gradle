@@ -4,9 +4,9 @@ import build.workspace.WorkspaceCatalogCoordinates
 plugins {
     `java-library`
     alias(libs.plugins.publish)
-    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // CNV-27 — ergonomic components facade: gradle-plugin, publishing, quality,
     // lint, kover and hygiene composed from the conventions source tree.
-    id("education.cccp.build.borough.plugin")
+    id("education.cccp.build.components.plugin")
     id("education.cccp.build.functional-test")
     id("education.cccp.build.cucumber")
 }

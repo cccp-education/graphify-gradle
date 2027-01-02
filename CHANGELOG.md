@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Re-pinned workspace catalogue to 0.0.281 and conventions workspace plugin to 0.0.62; locks refreshed.
 - CNV-20.7 — replaced the local `GraphifyPluginPublicationTest` guard copy with the convention `verifyPublishedPin` guard (configured from the published workspace catalogue) and activated `verifyNoGuardDuplication`.
 - Durable activation of `verifyWorkspaceBomPin` and `verifyCentralPortalCentralized` guards.
-- Adoption of the `education.cccp.build.borough.plugin` convention facade
+- Adoption of the `education.cccp.build.components.plugin` convention facade
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
   and `hygiene` are composed through a single plugin id; `functional-test` and
   `cucumber` remain explicit opt-ins.

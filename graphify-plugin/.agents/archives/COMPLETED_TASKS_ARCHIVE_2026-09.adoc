@@ -102,7 +102,7 @@
 
 * GF-CORPUS-1 ✅ Audit schéma — sections + liens TOC non couverts (verdict : extension nécessaire)
 * GF-CORPUS-3 ✅ Extension schéma TDD strict — 5 baby-steps RED→GREEN :
-  - nœuds `section` (headingRegex `^(=+)\s+(.+?)\s*$`, metadata level/line/source)
+  - nœuds `section` (headingRegex `^(=+)\s+(.+?)\s*`, metadata level/line/source)
   - edges `has_section` (fichier → section, fix relativisation root)
   - edges `subsection` (pile hiérarchique, jamais cross-fichier)
   - edges `reference` label `toc_entry` (cellules table + résolution par nom)

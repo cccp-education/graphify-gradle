@@ -160,3 +160,5 @@ Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres align
 Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
 Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
 Rapport:: `.agents/sessions/048-pins-bom-5-rollout.adoc`
+
+[2027-01-02] Session 051 — **Renommage façade conventions `borough` → `components`* : `build.gradle.kts` plugin id `education.cccp.build.components.plugin`/`.components.library`, `CHANGELOG.md` aligné ; aucun code/test modifié ; aucun bump/publication/tag ; surface artefact non modifiée. Rapport `.agents/sessions/051-components-facade-rename.adoc`.

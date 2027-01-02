@@ -1,32 +1,18 @@
-= Prompt de Reprise — Graphify Gradle — Session 050 TERMINÉE → 051
-:session: 050
-:date: 2026-12-31
-:etat: ✅ S-050 — rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
+= PROMPT_REPRISE — graphify-plugin — Session 051 (close) → 52
+:session: 051
+:date: 2027-01-02
+:etat: ✅ S-051 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
 :epic_actif: aucun
-:surface_consommateur: non (version `0.0.5` inchangée)
+:epic_suivant: instruction pilote
 
-== État (sortie de session)
+== Session 051 — Renommage façade components (2027-01-02)
 
-* Settings plugin `education.cccp.build.workspace` `0.0.62` ;
-  `workspaceConventions.catalogVersion = "0.0.281"`.
-* Lock `graphify-plugin/gradle.lockfile` rafraîchi (`workspace-bom`
-  `0.279 → 0.281`) ; `graphify-plugin/settings-gradle.lockfile` aligné.
-* Gardes statiques VERTES : `verifyWorkspaceBomPin` (attendu `0.281`),
-  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
-* Compiles VERTS : `compileKotlin`, `compileTestKotlin`.
-* `CHANGELOG.md` mis à jour.
-* CI re-dispatchée verte (voir
-  `conventions-gradle/.agents/sessions/147-rollout-ci-results-bakery-e2e-fix.adoc`).
-* Aucun bump/publication/tag ; aucun changement de logique métier ; surface
-  consommateur non modifiée.
-* Rapport `.agents/sessions/050-rollout-bom-0.0.281.adoc`.
-
-== Prochaine session 051
-
-* Veille / maintenance au fil des conventions ; release sur demande pilote.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/051-components-facade-rename.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucun test local).
-* Zéro secret ; zéro Python ; English only code/tests ; gouvernance FR.
-* Commit/push autorisés ; ne jamais republier une version servie.
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.

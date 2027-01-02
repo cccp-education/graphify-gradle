@@ -85,3 +85,7 @@
 
 * Re-pin `education.cccp.build.workspace` `0.0.62` + catalogue `0.0.281` (commit `1f09dfb`) ; locks rafraîchis (`workspace-bom 0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
 * Gardes `verifyWorkspaceBomPin` (attendu `0.281`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI re-dispatchée verte ; aucun bump/publication/tag ; surface consommateur **non**. Rapport `.agents/sessions/050-rollout-bom-0.0.281.adoc`.
+
+== Session 051 — Renommage façade conventions components (2027-01-02)
+
+Plugin id `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; rapport `.agents/sessions/051-components-facade-rename.adoc`.

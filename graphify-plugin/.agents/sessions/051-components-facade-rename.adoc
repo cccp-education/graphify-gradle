@@ -1,0 +1,27 @@
+= Session 051 — Renommage façade conventions `borough` → `components`
+:session: 051
+:date: 2027-01-02
+:statut: ✅ TERMINÉ (build + gouvernance) — aucun test local
+:type: renommage transverse (consommation conventions)
+
+== Livré
+
+* `build.gradle.kts` : plugin id conventions aligné
+  `education.cccp.build.components.plugin` / `.components.library`
+  (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id / vocabulaire façade alignée
+  (rename conventions S-148).
+* Aucun code métier ni test modifié ; aucun bump/publication/tag ;
+  surface de l'artefact **non** modifiée.
+
+== Vérification
+
+* Changement build-only (résolution du plugin id via substitution source
+  conventions) ; aucun `test`/`check` local (Local = Build, Tests = CI).
+* Rapport conventions : `conventions-gradle/conventions-plugin/.agents/sessions/148-components-facade-rename.adoc`.
+
+== Prochaine session
+
+En attente instruction pilote. Rapport : ce fichier ;
+gouvernance synchronisée (PROMPT_REPRISE 051 → 52, INDEX,
+SESSIONS_HISTORY, archive).
