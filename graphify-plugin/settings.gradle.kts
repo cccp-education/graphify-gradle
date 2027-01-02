@@ -32,11 +32,11 @@ plugins {
     // CNV-20.6 / CNV-21-5 / CNV-25 — channel, repositories, workspace catalogue
     // `ws`, JitPack shim and Central Portal nmcp settings are supplied by the
     // shared settings plugin (data below).
-    id("education.cccp.build.workspace") version "0.0.62"
+    id("education.cccp.build.workspace") version "0.0.63"
 }
 
 workspaceConventions {
-    catalogVersion = "0.0.281"
+    catalogVersion = "0.0.282"
     jitpackCatalogVersion = "0.0.136"
     jitpackConventionsVersion = "0.0.19"
     projectName = "graphify-plugin"
